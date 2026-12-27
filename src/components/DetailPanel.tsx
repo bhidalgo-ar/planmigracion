@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react'
+import { Ic } from './Icono'
 import { format, parseISO } from 'date-fns'
 import { es } from 'date-fns/locale'
 import { useSimuladorStore } from '../store'
@@ -91,8 +92,8 @@ export function DetailPanel() {
           ) : (
             <>
               <h2 style={{ margin: 0, fontSize: 19, fontWeight: 700, color: 'var(--ink)', flex: 1 }}>{proyecto.nombre}</h2>
-              <button onClick={empezarRename} title="Renombrar cuenta" style={iconBtn}>✏️</button>
-              <button onClick={handleRemove} title="Eliminar cuenta" style={{ ...iconBtn, color: 'var(--error-tx)' }}>🗑</button>
+              <button onClick={empezarRename} title="Renombrar cuenta" style={iconBtn}><Ic n="lapiz" /></button>
+              <button onClick={handleRemove} title="Eliminar cuenta" style={{ ...iconBtn, color: 'var(--error-tx)' }}><Ic n="borrar" /></button>
               <button onClick={() => seleccionarCliente(null)} title="Cerrar el panel y devolverle el ancho al calendario" style={{ ...iconBtn, fontSize: 20, lineHeight: 1 }}>×</button>
             </>
           )}
@@ -113,9 +114,9 @@ export function DetailPanel() {
       <button onClick={() => setFasesAbiertas(v => !v)}
         style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 8, padding: '8px 12px', border: '1px solid var(--line)', borderRadius: 10, background: 'var(--white)', cursor: 'pointer', fontSize: 12.5, fontWeight: 700, color: 'var(--t2)', marginBottom: fasesAbiertas ? 12 : 0 }}
         title="Quién hace cada fase, cuánto dura y con qué dedicación">
-        <span style={{ fontSize: 10, color: 'var(--t3)' }}>{fasesAbiertas ? '▾' : '▸'}</span>
+        <span style={{ fontSize: 12, color: 'var(--t3)' }}>{fasesAbiertas ? '▾' : '▸'}</span>
         Asignaciones por tarea
-        <span className="num" style={{ marginLeft: 'auto', fontSize: 11, color: 'var(--t3)' }}>{fasesPorTipo.filter(f => f.asignacion).length}/{fasesPorTipo.length}</span>
+        <span className="num" style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--t3)' }}>{fasesPorTipo.filter(f => f.asignacion).length}/{fasesPorTipo.length}</span>
       </button>
 
       <div style={{ display: fasesAbiertas ? 'flex' : 'none', flexDirection: 'column', gap: 12 }}>
@@ -205,16 +206,16 @@ function BloqueSalida({ proyecto }: { proyecto: Proyecto }) {
   return (
     <div style={{ marginBottom: 16, padding: '12px 14px', background: 'var(--white)', border: '1px solid var(--line)', borderRadius: 10, boxShadow: 'var(--sh-sm)' }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
-        <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.8, textTransform: 'uppercase', color: 'var(--celeste-dark)' }}>Sale en vivo</span>
+        <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--celeste-dark)' }}>Sale en vivo</span>
         <span style={{ fontSize: 17, fontWeight: 700, color: 'var(--ink)' }}>{mesActual ? nombreMes(mesActual) : 'sin definir'}</span>
-        {ultimaSalida && <span className="num" style={{ marginLeft: 'auto', fontSize: 11, color: 'var(--t2)' }} title="El mes de salida más tarde entre todas las cuentas del plan">el plan termina en <b style={{ color: 'var(--ink)' }}>{nombreMes(ultimaSalida).toLowerCase()}</b></span>}
+        {ultimaSalida && <span className="num" style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--t2)' }} title="El mes de salida más tarde entre todas las cuentas del plan">el plan termina en <b style={{ color: 'var(--ink)' }}>{nombreMes(ultimaSalida).toLowerCase()}</b></span>}
       </div>
-      <label style={{ marginTop: 8, display: 'flex', alignItems: 'flex-start', gap: 7, fontSize: 11.5, color: 'var(--t1)', cursor: 'pointer', lineHeight: 1.35 }}
+      <label style={{ marginTop: 8, display: 'flex', alignItems: 'flex-start', gap: 7, fontSize: 12, color: 'var(--t1)', cursor: 'pointer', lineHeight: 1.35 }}
         title="Encendido: al elegir un mes, cada tarea se ubica donde la persona tiene lugar (nunca más del 100 % de su disponibilidad en un día, vacaciones, blackout, tope de cuentas en paralelo del equipo y una cuenta abierta como máximo los meses de reglas_calendario.max_meses_cuenta_abierta). Si no entra, el mes queda en rojo con el motivo. Apagado: el planificador clásico, hacia atrás desde el corte con duraciones fijas.">
         <input type="checkbox" checked={respetarCapacidad} onChange={e => setRespetarCapacidad(e.target.checked)} style={{ marginTop: 2, accentColor: 'var(--celeste)' }} />
         <span><b>Respetar capacidad</b> <span style={{ color: 'var(--t3)' }}>· busca dónde entra cada tarea y avisa si la cuenta no entra en ese mes</span></span>
       </label>
-      <div className="num" style={{ marginTop: 4, fontSize: 11.5, color: 'var(--t2)', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+      <div className="num" style={{ marginTop: 4, fontSize: 12, color: 'var(--t2)', display: 'flex', gap: 12, flexWrap: 'wrap' }}>
         {corteInfo && (
           <span title={corteInfo.origen === 'monday' ? 'El ítem ya está cargado en el cronograma de monday' : corteInfo.origen === 'estimado' ? 'Proyectado desde los cortes reales de 2026, corrido al hábil anterior' : 'Regla vieja: día fijo del mes'}>
             Corte de novedades <b style={{ color: 'var(--ink)' }}>{ddmm(corteInfo.fecha)}</b>
@@ -227,12 +228,12 @@ function BloqueSalida({ proyecto }: { proyecto: Proyecto }) {
       </div>
 
       {!tieneCorte ? (
-        <div style={{ marginTop: 10, fontSize: 11.5, padding: '7px 10px', background: 'var(--warn-bg)', border: '1px solid var(--warn-bd)', borderRadius: 8, color: 'var(--warn-tx)', lineHeight: 1.4 }}>
+        <div style={{ marginTop: 10, fontSize: 12, padding: '7px 10px', background: 'var(--warn-bg)', border: '1px solid var(--warn-bd)', borderRadius: 8, color: 'var(--warn-tx)', lineHeight: 1.4 }}>
           [FALTA: corte de novedades de {proyecto.nombre}] Sin ese dato no se puede ubicar la cuenta en un mes. Va en <code>config.cortes_novedades_dia</code>.
         </div>
       ) : (
         <>
-          <div style={{ marginTop: 10, fontSize: 10, fontWeight: 600, color: 'var(--t2)', textTransform: 'uppercase', letterSpacing: 0.5 }}>Moverla a</div>
+          <div style={{ marginTop: 10, fontSize: 12, fontWeight: 600, color: 'var(--t2)' }}>Moverla a</div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 6 }}>
             {destinos.map(d => {
               const e = ESTILO_DESTINO[d.estado]
@@ -250,7 +251,7 @@ function BloqueSalida({ proyecto }: { proyecto: Proyecto }) {
                   onMouseLeave={() => setPrevisualizacion(null)}
                   onClick={() => elegir(d.mes)}
                   style={{
-                    padding: '4px 9px', borderRadius: 9999, fontSize: 11, fontWeight: d.actual ? 800 : 600, cursor: d.estado === 'gris' ? 'not-allowed' : 'pointer',
+                    padding: '4px 9px', borderRadius: 9999, fontSize: 12, fontWeight: d.actual ? 800 : 600, cursor: d.estado === 'gris' ? 'not-allowed' : 'pointer',
                     background: e.bg, color: e.tx, border: `1.5px solid ${d.actual ? 'var(--celeste)' : e.bd}`,
                     boxShadow: d.actual ? '0 0 0 2px var(--celeste-dim)' : 'none', textTransform: 'capitalize',
                   }}
@@ -258,38 +259,38 @@ function BloqueSalida({ proyecto }: { proyecto: Proyecto }) {
               )
             })}
           </div>
-          <div style={{ marginTop: 8, fontSize: 10.5, color: 'var(--t3)', lineHeight: 1.4 }}>
+          <div style={{ marginTop: 8, fontSize: 12, color: 'var(--t3)', lineHeight: 1.4 }}>
             Verde entra sin conflictos nuevos · ámbar suma avisos · rojo rompe una regla{respetarCapacidad ? ' o no entra (el motivo está al pasar el mouse)' : ''}. Pasá el mouse para ver las fases en el timeline; hacé clic para moverla. {respetarCapacidad ? 'Cada tarea se ubica donde la persona tiene lugar, antes del corte.' : 'Las fechas se arman hacia atrás desde el corte.'} Si después editás una fase a mano, volvé a elegir el mes para rearmarlas.
           </div>
         </>
       )}
 
       {error && (
-        <div style={{ marginTop: 8, fontSize: 11.5, padding: '6px 9px', background: 'var(--error-bg)', border: '1px solid var(--error-bd)', borderRadius: 8, color: 'var(--error-tx)' }}>{error}</div>
+        <div style={{ marginTop: 8, fontSize: 12, padding: '6px 9px', background: 'var(--error-bg)', border: '1px solid var(--error-bd)', borderRadius: 8, color: 'var(--error-tx)' }}>{error}</div>
       )}
 
       {reporte && (
         <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--line-soft)' }}>
-          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.8, textTransform: 'uppercase', color: 'var(--t2)' }}>Qué cambió</div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--t2)' }}>Qué cambió</div>
           <div style={{ marginTop: 4, fontSize: 12, color: 'var(--t1)', lineHeight: 1.5 }}>
             {reporte.nombre}: <b>{reporte.mesAntes ? nombreMes(reporte.mesAntes) : 'sin mes'} → {nombreMes(reporte.mesDespues)}</b>. Corte {ddmm(reporte.corte)}, {reporte.margen} hábil{reporte.margen !== 1 ? 'es' : ''} de margen.
             {reporte.cierrePisaPruebas && ' La actualización final se pisa con las pruebas.'}
             {reporte.modo === 'capacidad' && ' Armada respetando la capacidad del equipo.'}
           </div>
           {reporte.noEntra && (
-            <div style={{ marginTop: 4, fontSize: 11, padding: '5px 8px', background: 'var(--warn-bg)', borderRadius: 6, color: 'var(--warn-tx)' }}>No entra respetando capacidad: {reporte.noEntra} Se armó con el planificador clásico para que se vea con qué choca.</div>
+            <div style={{ marginTop: 4, fontSize: 12, padding: '5px 8px', background: 'var(--warn-bg)', borderRadius: 6, color: 'var(--warn-tx)' }}>No entra respetando capacidad: {reporte.noEntra} Se armó con el planificador clásico para que se vea con qué choca.</div>
           )}
-          <div className="num" style={{ marginTop: 4, fontSize: 11.5, color: 'var(--t2)' }}>
+          <div className="num" style={{ marginTop: 4, fontSize: 12, color: 'var(--t2)' }}>
             Conflictos {reporte.rojosAntes} → <b style={{ color: reporte.rojosDespues > reporte.rojosAntes ? 'var(--error-tx)' : 'var(--ink)' }}>{reporte.rojosDespues}</b> · Avisos {reporte.ambaresAntes} → <b style={{ color: 'var(--ink)' }}>{reporte.ambaresDespues}</b>
           </div>
           {reporte.nuevas.map((m, i) => (
-            <div key={`n${i}`} style={{ marginTop: 4, fontSize: 11, padding: '5px 8px', background: 'var(--error-bg)', borderRadius: 6, color: 'var(--error-tx)' }}>{m}</div>
+            <div key={`n${i}`} style={{ marginTop: 4, fontSize: 12, padding: '5px 8px', background: 'var(--error-bg)', borderRadius: 6, color: 'var(--error-tx)' }}>{m}</div>
           ))}
           {reporte.resueltas.map((m, i) => (
-            <div key={`r${i}`} style={{ marginTop: 4, fontSize: 11, padding: '5px 8px', background: 'var(--ok-bg)', borderRadius: 6, color: 'var(--ok-tx)' }}>Resuelto: {m}</div>
+            <div key={`r${i}`} style={{ marginTop: 4, fontSize: 12, padding: '5px 8px', background: 'var(--ok-bg)', borderRadius: 6, color: 'var(--ok-tx)' }}>Resuelto: {m}</div>
           ))}
           {reporte.cargas.length > 0 && (
-            <div className="num" style={{ marginTop: 6, fontSize: 11, color: 'var(--t2)', display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <div className="num" style={{ marginTop: 6, fontSize: 12, color: 'var(--t2)', display: 'flex', flexDirection: 'column', gap: 2 }}>
               {reporte.cargas.map(c => (
                 <span key={`${c.alias}${c.mes}`}>{c.alias} en {nombreMes(c.mes).toLowerCase()}: {c.antes} → <b style={{ color: c.despues > c.capacidad ? 'var(--error-tx)' : 'var(--ink)' }}>{c.despues} h</b> de {c.capacidad}</span>
               ))}
@@ -328,8 +329,8 @@ function FaseCard({ tipo, asignacion, personas, violaciones, onUpdate, onCreate 
       <div style={{ background: color, padding: '8px 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
         <span style={{ color: '#fff', fontWeight: 700, fontSize: 13 }}>{TIPO_LABEL[tipo]}</span>
         {(hasRojo || hasAmbar) && (
-          <span style={{ background: hasRojo ? 'var(--error)' : 'var(--warn)', color: '#fff', borderRadius: 12, padding: '2px 8px', fontSize: 10.5, fontWeight: 600, marginLeft: 'auto' }}>
-            {hasRojo ? '⚠ Conflicto' : '⚡ Atención'}
+          <span style={{ background: hasRojo ? 'var(--error)' : 'var(--warn)', color: '#fff', borderRadius: 12, padding: '2px 8px', fontSize: 12, fontWeight: 600, marginLeft: 'auto' }}>
+            {hasRojo ? '⚠ Conflicto' : <><Ic n="rayo" /> Atención</>}
           </span>
         )}
       </div>
@@ -367,7 +368,7 @@ function FaseCard({ tipo, asignacion, personas, violaciones, onUpdate, onCreate 
           </div>
           {candidatas.length > 1 && (
             <div style={{ marginTop: 10 }}>
-              <div style={{ fontSize: 10, fontWeight: 600, color: 'var(--t2)', textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 5 }}>Pasársela a</div>
+              <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--t2)', marginBottom: 5 }}>Pasársela a</div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
                 {candidatas.filter(c => !c.actual).map(c => {
                   const e = ESTILO_DESTINO[c.estado]
@@ -380,25 +381,25 @@ function FaseCard({ tipo, asignacion, personas, violaciones, onUpdate, onCreate 
                       onMouseLeave={() => setPrevisualizacion(null)}
                       onClick={() => { setPrevisualizacion(null); onUpdate({ persona_id: c.personaId }) }}
                       style={{
-                        padding: '3px 9px', borderRadius: 9999, fontSize: 11, fontWeight: 600, cursor: 'pointer',
+                        padding: '3px 9px', borderRadius: 9999, fontSize: 12, fontWeight: 600, cursor: 'pointer',
                         background: e.bg, color: e.tx, border: `1.5px ${c.tieneRol ? 'solid' : 'dashed'} ${e.bd}`, opacity: c.tieneRol ? 1 : 0.75,
                       }}>{c.alias}</button>
                   )
                 })}
               </div>
-              <div style={{ marginTop: 5, fontSize: 10.5, color: 'var(--t3)', lineHeight: 1.4 }}>
+              <div style={{ marginTop: 5, fontSize: 12, color: 'var(--t3)', lineHeight: 1.4 }}>
                 El color dice qué pasa si la hace esa persona (verde sin conflictos nuevos, rojo rompe una regla). Borde punteado: no tiene el rol de esta fase, pero puede tomarla igual. Pasá el mouse para verla en su fila del timeline.
               </div>
             </div>
           )}
-          <div style={{ marginTop: 6, fontSize: 10.5, color: 'var(--t3)', lineHeight: 1.4 }}>
+          <div style={{ marginTop: 6, fontSize: 12, color: 'var(--t3)', lineHeight: 1.4 }}>
             La dedicación es la fracción de la jornada diaria (7 h, Gaby 4 h) que esta persona le pone a la fase. La carga del mes suma las horas de todas sus fases y se compara con su capacidad.
           </div>
           {violaciones.length > 0 && (
             <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 4 }}>
               {violaciones.map((v, i) => (
                 <div key={i} style={{
-                  fontSize: 11.5, padding: '6px 9px',
+                  fontSize: 12, padding: '6px 9px',
                   background: v.severidad === 'rojo' ? 'var(--error-bg)' : 'var(--warn-bg)',
                   borderLeft: `3px solid ${v.severidad === 'rojo' ? 'var(--error)' : 'var(--warn)'}`,
                   borderRadius: '0 6px 6px 0', color: v.severidad === 'rojo' ? 'var(--error-tx)' : 'var(--warn-tx)',
@@ -419,7 +420,7 @@ function FaseCard({ tipo, asignacion, personas, violaciones, onUpdate, onCreate 
               {personas.map(p => <option key={p.id} value={p.id}>{p.alias}</option>)}
             </select>
           </Campo>
-          <div style={{ marginTop: 8, fontSize: 11, color: 'var(--t3)', lineHeight: 1.4 }}>
+          <div style={{ marginTop: 8, fontSize: 12, color: 'var(--t3)', lineHeight: 1.4 }}>
             Al elegir, se planifica esta fase y podés ajustar fechas y duración.
           </div>
         </div>
@@ -431,7 +432,7 @@ function FaseCard({ tipo, asignacion, personas, violaciones, onUpdate, onCreate 
 function Campo({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label style={{ display: 'block', fontSize: 10, fontWeight: 600, color: 'var(--t2)', marginBottom: 4, textTransform: 'uppercase', letterSpacing: 0.5 }}>{label}</label>
+      <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--t2)', marginBottom: 4 }}>{label}</label>
       {children}
     </div>
   )
@@ -450,5 +451,5 @@ const iconBtn: CSSProperties = {
   fontSize: 13, lineHeight: 1, padding: '5px 8px', flexShrink: 0,
 }
 function pill(bg: string): CSSProperties {
-  return { background: bg, color: '#fff', borderRadius: 9999, padding: '3px 10px', fontSize: 11, fontWeight: 600 }
+  return { background: bg, color: '#fff', borderRadius: 9999, padding: '3px 10px', fontSize: 12, fontWeight: 600 }
 }

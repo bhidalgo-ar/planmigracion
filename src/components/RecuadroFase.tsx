@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Ic } from './Icono'
 import { useSimuladorStore } from '../store'
 import type { TipoFase } from '../types'
 import { TIPO_COLOR, TIPO_LABEL } from '../theme/fases'
@@ -99,7 +100,7 @@ export function RecuadroFase({ proyectoId, tipo, ancla, onClose }: {
 
   const inp: React.CSSProperties = { font: 'inherit', fontSize: 12.5, fontWeight: 700, border: '1px solid var(--line)', borderRadius: 8, padding: '5px 8px', background: 'var(--paper)', color: 'var(--t1)' }
   const seg = (on: boolean): React.CSSProperties => ({
-    font: 'inherit', fontSize: 11.5, fontWeight: 700, padding: '5px 9px', borderRadius: 8, cursor: 'pointer',
+    font: 'inherit', fontSize: 12, fontWeight: 700, padding: '5px 9px', borderRadius: 8, cursor: 'pointer',
     border: `1px solid ${on ? 'var(--celeste)' : 'var(--line)'}`, background: on ? 'var(--celeste-dim)' : 'var(--white)', color: on ? 'var(--celeste-deeper)' : 'var(--t2)',
   })
 
@@ -116,17 +117,17 @@ export function RecuadroFase({ proyectoId, tipo, ancla, onClose }: {
         <button type="button" onClick={onClose} aria-label="Cerrar" style={{ marginLeft: 'auto', border: 'none', background: 'transparent', color: 'var(--t3)', fontSize: 16, cursor: 'pointer', lineHeight: 1 }}>×</button>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 10px', fontSize: 11, marginBottom: 10 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 10px', fontSize: 12, marginBottom: 10 }}>
         <span style={{ color: 'var(--t2)', fontWeight: 700 }}>Desde</span>
         <span style={{ color: 'var(--t2)', fontWeight: 700 }}>Hasta</span>
         <input type="date" value={inicio} onChange={e => cambiarFecha('inicio', e.target.value)} style={{ ...inp, minWidth: 0 }} aria-label="Desde" />
         <input type="date" value={fin} min={inicio} onChange={e => cambiarFecha('fin', e.target.value)} style={{ ...inp, minWidth: 0 }} aria-label="Hasta" />
-        <span className="num" style={{ gridColumn: '1 / -1', fontSize: 11.5, color: fechasOk ? 'var(--t2)' : 'var(--error-tx)' }}>{fechasOk ? `${habiles} día${habiles !== 1 ? 's' : ''} hábil${habiles !== 1 ? 'es' : ''}` : 'Revisá las fechas: termina antes de empezar.'}</span>
+        <span className="num" style={{ gridColumn: '1 / -1', fontSize: 12, color: fechasOk ? 'var(--t2)' : 'var(--error-tx)' }}>{fechasOk ? `${habiles} día${habiles !== 1 ? 's' : ''} hábil${habiles !== 1 ? 'es' : ''}` : 'Revisá las fechas: termina antes de empezar.'}</span>
       </div>
 
       <table className="num" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5 }}>
         <thead>
-          <tr style={{ color: 'var(--t2)', fontSize: 11 }}>
+          <tr style={{ color: 'var(--t2)', fontSize: 12 }}>
             <th style={{ textAlign: 'left', fontWeight: 700, padding: '3px 0', borderBottom: '1px solid var(--line-soft)' }}>Quién</th>
             <th style={{ textAlign: 'right', fontWeight: 700, padding: '3px 0', borderBottom: '1px solid var(--line-soft)' }}>Horas</th>
             <th style={{ textAlign: 'right', fontWeight: 700, padding: '3px 0', borderBottom: '1px solid var(--line-soft)' }}>Por día</th>
@@ -148,7 +149,7 @@ export function RecuadroFase({ proyectoId, tipo, ancla, onClose }: {
                 </td>
                 <td style={{ padding: '5px 0', borderBottom: '1px solid var(--line-soft)', textAlign: 'right', color: 'var(--t2)' }}>
                   {dias ? fmtH(h / dias) : '—'}
-                  {dias && dias < rango ? <div title="Tiene vacaciones adentro de la fase: esos días no lleva horas" style={{ fontSize: 10.5, color: 'var(--vacaciones)' }}>en {dias} días, sin sus vacaciones</div> : null}
+                  {dias && dias < rango ? <div title="Tiene vacaciones adentro de la fase: esos días no lleva horas" style={{ fontSize: 12, color: 'var(--vacaciones)' }}>en {dias} días, sin sus vacaciones</div> : null}
                 </td>
               </tr>
             )
@@ -168,7 +169,7 @@ export function RecuadroFase({ proyectoId, tipo, ancla, onClose }: {
               <div key={b.persona_id} style={{ width: `${total > 0 ? ((horas[b.persona_id] ?? 0) / total) * 100 : 0}%`, background: TIPO_COLOR[tipo], opacity: i % 2 ? 1 : 0.5 }} />
             ))}
           </div>
-          <div className="num" style={{ fontSize: 11, color: 'var(--t2)', marginBottom: 8 }}>
+          <div className="num" style={{ fontSize: 12, color: 'var(--t2)', marginBottom: 8 }}>
             {fase.barras.map(b => `${aliasDe(b.persona_id)} ${total > 0 ? Math.round(((horas[b.persona_id] ?? 0) / total) * 100) : 0} %`).join(' · ')}
           </div>
           <div style={{ display: 'flex', gap: 6, marginBottom: 10 }}>
@@ -181,7 +182,7 @@ export function RecuadroFase({ proyectoId, tipo, ancla, onClose }: {
 
       <label style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 12, lineHeight: 1.4, margin: '4px 0 12px', cursor: 'pointer' }}>
         <input type="checkbox" checked={fijada} onChange={e => setFijada(e.target.checked)} style={{ marginTop: 2 }} />
-        <span><b>📌 Mantener estos días.</b> Si rearmás el calendario o movés la cuenta de mes, esta fase conserva su duración.</span>
+        <span><b><Ic n="fijar" /> Mantener estos días.</b> Si rearmás el calendario o movés la cuenta de mes, esta fase conserva su duración.</span>
       </label>
 
       <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>

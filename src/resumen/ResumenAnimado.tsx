@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Ic } from '../components/Icono'
 import type { CSSProperties, ReactElement } from 'react'
 import { addDays, parseISO } from 'date-fns'
 import { useSimuladorStore } from '../store'
@@ -41,7 +42,7 @@ const CEL = '#00ACD4', CELD = '#007896', CELL = '#B3E6F2'
 const GRIS = '#8C837B', INK = '#000000', BORDER = '#E7E6E6'
 const NAVY = '#2A4F7A'   // fase Cierre; = --hya-navy-mid del DS
 const ERR = '#E85518', WARN = '#F59E0B'
-const F = "'Source Sans 3','Source Sans Pro',Arial,Helvetica,sans-serif"
+const F = "'Plus Jakarta Sans','Source Sans Pro',Arial,Helvetica,sans-serif"
 
 const COLOR_FASE: Record<string, { bg: string; fg: string }> = {
   Relevamiento: { bg: CELL, fg: CELD },
@@ -645,7 +646,7 @@ export function ResumenAnimado() {
             <input type="checkbox" checked={prefs.subtitulos} onChange={e => setPrefs(p => ({ ...p, subtitulos: e.target.checked }))} /> Subtítulos
           </label>
           <button onClick={copiarLink} style={btn(false)} title="Copia el link con este segundo (#t=), para abrir el video clavado en esta escena">
-            {linkCopiado ? '✓ Link copiado' : '🔗 Copiar escena'}
+            {linkCopiado ? '✓ Link copiado' : <><Ic n="enlace" /> Copiar escena</>}
           </button>
           <button onClick={grabar} style={btn(false)} title="Graba la pestaña una vuelta completa y baja un .webm">⏺ Grabar video</button>
         </div>
@@ -670,8 +671,8 @@ function btn(primario: boolean): CSSProperties {
   return {
     padding: '6px 14px', borderRadius: 9999, cursor: 'pointer', fontSize: 13, fontWeight: 600,
     border: primario ? 'none' : '1px solid var(--line)',
-    background: primario ? 'var(--celeste)' : 'var(--white)',
-    color: primario ? '#fff' : 'var(--t2)',
+    background: primario ? 'var(--accion)' : 'var(--white)',
+    color: primario ? 'var(--accion-tx)' : 'var(--t2)',
   }
 }
 

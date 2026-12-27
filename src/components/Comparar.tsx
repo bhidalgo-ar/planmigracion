@@ -81,7 +81,7 @@ export function Comparar() {
         <div style={{ minWidth: 110 + c.meses.length * 72, marginTop: 12 }}>
           <div style={{ display: 'grid', gridTemplateColumns: `110px repeat(${c.meses.length}, minmax(0, 1fr))`, gap: 4, alignItems: 'stretch' }}>
             <span />
-            {c.meses.map(m => <span key={m} style={{ fontSize: 11.5, fontWeight: 800, color: 'var(--t2)', textAlign: 'center' }}>{mesCorto(m)}</span>)}
+            {c.meses.map(m => <span key={m} style={{ fontSize: 12, fontWeight: 800, color: 'var(--t2)', textAlign: 'center' }}>{mesCorto(m)}</span>)}
             <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--t2)', alignSelf: 'center' }}>Plan de partida</span>
             {c.meses.map(m => <Celda key={m} nombres={c.salidas.antes[m] ?? []} resaltar={new Set(c.movidas.filter(x => x.antes === m).map(x => x.nombre))} tono="sale" />)}
             <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--ink)', alignSelf: 'center' }}>Escenario</span>
@@ -118,7 +118,7 @@ export function Comparar() {
                     ))}
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: `repeat(${p.meses.length}, minmax(0, 1fr))`, gap: 6, marginTop: 5 }}>
-                    {p.meses.map(m => <span key={m.mes} className="num" style={{ fontSize: 10.5, fontWeight: 700, color: 'var(--t2)', textAlign: 'center', lineHeight: 1.25 }}>{mesCorto(m.mes)}<span style={{ display: 'block', color: m.antes !== m.despues ? 'var(--ink)' : 'var(--t2)' }}>{m.antes === m.despues ? (m.antes ?? 0) : `${m.antes ?? 0}→${m.despues ?? 0}`}</span></span>)}
+                    {p.meses.map(m => <span key={m.mes} className="num" style={{ fontSize: 12, fontWeight: 700, color: 'var(--t2)', textAlign: 'center', lineHeight: 1.25 }}>{mesCorto(m.mes)}<span style={{ display: 'block', color: m.antes !== m.despues ? 'var(--ink)' : 'var(--t2)' }}>{m.antes === m.despues ? (m.antes ?? 0) : `${m.antes ?? 0}→${m.despues ?? 0}`}</span></span>)}
                   </div>
                 </div>
               </div>
@@ -136,13 +136,13 @@ function Celda({ nombres, resaltar, tono }: { nombres: string[]; resaltar: Set<s
     ? tono === 'sale' ? { background: 'var(--error-bg)', color: 'var(--error-tx)', border: '1.5px solid var(--error-bd)' } : { background: 'var(--celeste-dim)', color: 'var(--celeste-deeper)', border: '1.5px solid var(--celeste)' }
     : nombres.length ? { background: 'var(--white)', color: 'var(--ink)', border: '1.5px solid var(--line)' } : { background: 'var(--paper)', color: 'var(--t3)', border: '1.5px solid var(--line-soft)' }
   return (
-    <span style={{ minHeight: 40, borderRadius: 8, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontSize: 11.5, fontWeight: 700, lineHeight: 1.2, textAlign: 'center', padding: 3, ...estilo }}>
+    <span style={{ minHeight: 40, borderRadius: 8, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 700, lineHeight: 1.2, textAlign: 'center', padding: 3, ...estilo }}>
       {nombres.length ? nombres.map(n => <span key={n} style={{ textDecoration: tono === 'sale' && resaltar.has(n) ? 'line-through' : 'none' }}>{n}</span>) : '—'}
     </span>
   )
 }
 
-const eyebrow: CSSProperties = { fontSize: 12, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--celeste-deeper)' }
+const eyebrow: CSSProperties = { fontSize: 12, fontWeight: 800, color: 'var(--celeste-deeper)' }
 const h2: CSSProperties = { margin: 0, fontSize: 13.5, fontWeight: 800, color: 'var(--ink)' }
 const tarjeta: CSSProperties = { background: 'var(--white)', border: '1px solid var(--line)', borderRadius: 14, padding: '16px 18px' }
 const boton: CSSProperties = { font: 'inherit', padding: '11px 18px', borderRadius: 9999, border: '1px solid var(--line)', background: 'var(--white)', color: 'var(--t1)', fontSize: 14, fontWeight: 700, cursor: 'pointer' }

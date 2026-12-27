@@ -106,8 +106,8 @@ export function MesaSalidas() {
             {mesa.meses.map(m => (
               <div key={m.mes} style={{ padding: '10px 6px 8px', textAlign: 'center', borderLeft: '1px solid var(--line-soft)', background: m.esHoy ? 'var(--celeste-dim)' : 'transparent' }}>
                 <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--ink)', textTransform: 'capitalize' }}>{nombreMes(m.mes).split(' ')[0].slice(0, 3)}</div>
-                <div style={{ fontSize: 11, color: 'var(--t2)' }}>{m.mes.slice(0, 4)}</div>
-                {m.esHoy && <div style={{ margin: '4px auto 0', width: 'fit-content', padding: '1px 8px', borderRadius: 9999, background: 'var(--celeste-deeper)', color: '#fff', fontSize: 10.5, fontWeight: 700 }}>Hoy</div>}
+                <div style={{ fontSize: 12, color: 'var(--t2)' }}>{m.mes.slice(0, 4)}</div>
+                {m.esHoy && <div style={{ margin: '4px auto 0', width: 'fit-content', padding: '1px 8px', borderRadius: 9999, background: 'var(--accion)', color: 'var(--accion-tx)', fontSize: 12, fontWeight: 700 }}>Hoy</div>}
               </div>
             ))}
           </div>
@@ -140,7 +140,7 @@ export function MesaSalidas() {
                 const txt = !d ? '…' : d.actual ? 'Está acá' : d.estado === 'verde' ? 'Entra' : d.estado === 'ambar' ? `Entra con avisos${d.motivo ? `: ${d.motivo}` : ''}` : (d.motivo ?? 'No entra').replace(/^No entra: /, '')
                 return (
                   <div key={m.mes} style={{ padding: '6px 5px', borderLeft: '1px solid var(--line-soft)' }}>
-                    <div title={txt} style={{ height: '100%', boxSizing: 'border-box', padding: '6px 6px', borderRadius: 8, background: e.bg, border: `1px solid ${e.bd}`, fontSize: 10.5, fontWeight: 600, lineHeight: 1.3, color: e.tx, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical' }}>{txt}</div>
+                    <div title={txt} style={{ height: '100%', boxSizing: 'border-box', padding: '6px 6px', borderRadius: 8, background: e.bg, border: `1px solid ${e.bd}`, fontSize: 12, fontWeight: 600, lineHeight: 1.3, color: e.tx, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical' }}>{txt}</div>
                   </div>
                 )
               })}
@@ -159,13 +159,13 @@ export function MesaSalidas() {
                   <div style={{ height: 6, borderRadius: 3, background: 'var(--line)', marginTop: 4, overflow: 'hidden' }}>
                     <div style={{ height: 6, width: `${Math.min(100, c.pct ?? 0)}%`, background: c.pct != null && c.pct > 100 ? 'var(--error)' : c.pct != null && c.pct >= 85 ? 'var(--warn)' : 'var(--viz-cierre)' }} />
                   </div>
-                  {c.vacaciones && <div style={{ fontSize: 10.5, fontWeight: 700, color: 'var(--vacaciones)', marginTop: 4 }}>{c.vacaciones}</div>}
+                  {c.vacaciones && <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--vacaciones)', marginTop: 4 }}>{c.vacaciones}</div>}
                 </div>
               ))}
             </div>
           ))}
           <div style={{ display: 'grid', gridTemplateColumns: cols, background: 'var(--paper)', borderTop: '1px solid var(--line-soft)' }}>
-            <div style={{ padding: '9px 12px 12px', fontSize: 13, fontWeight: 700, color: 'var(--t1)', lineHeight: 1.2 }}>En paralelo<br /><span style={{ fontSize: 11, fontWeight: 500, color: 'var(--t2)' }}>tope {mesa.tope}</span></div>
+            <div style={{ padding: '9px 12px 12px', fontSize: 13, fontWeight: 700, color: 'var(--t1)', lineHeight: 1.2 }}>En paralelo<br /><span style={{ fontSize: 12, fontWeight: 500, color: 'var(--t2)' }}>tope {mesa.tope}</span></div>
             {mesa.meses.map(m => {
               const tope = m.paralelo >= mesa.tope, pasa = m.paralelo > mesa.tope
               return (
@@ -203,7 +203,7 @@ function Tarjeta({ t, arrastrada, onDragStart, onDragEnd, onClick }: {
   return (
     <button type="button" draggable={movible} onDragStart={onDragStart} onDragEnd={onDragEnd} onClick={onClick} title={titulo} style={estilo}>
       <div style={{ fontSize: 13.5, fontWeight: 800, color: 'var(--ink)', lineHeight: 1.15 }}>{t.nombre}</div>
-      <div style={{ fontSize: 11, color: 'var(--t2)', marginTop: 1 }}>{t.fueraDelPlan ? 'fuera del plan' : t.tier || 'sin tier'}</div>
+      <div style={{ fontSize: 12, color: 'var(--t2)', marginTop: 1 }}>{t.fueraDelPlan ? 'fuera del plan' : t.tier || 'sin tier'}</div>
       {t.etapas && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 2, margin: '7px 0 6px' }}>
           {ETAPAS.map(e => {
@@ -212,9 +212,9 @@ function Tarjeta({ t, arrastrada, onDragStart, onDragEnd, onClick }: {
           })}
         </div>
       )}
-      <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--t1)', lineHeight: 1.3, marginTop: t.etapas ? 0 : 6 }}>{t.texto}</div>
+      <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--t1)', lineHeight: 1.3, marginTop: t.etapas ? 0 : 6 }}>{t.texto}</div>
     </button>
   )
 }
 
-const rotulo: CSSProperties = { padding: '10px 12px', fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--t2)', alignSelf: 'end' }
+const rotulo: CSSProperties = { padding: '10px 12px', fontSize: 12, fontWeight: 700, color: 'var(--t2)', alignSelf: 'end' }

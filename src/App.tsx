@@ -50,7 +50,7 @@ export default function App() {
   // El panel de la cuenta es on-demand (spec 2026-09-22, §6.2): sin cuenta seleccionada no
   // ocupa los 336 px. Se abre al hacer clic en una cuenta del timeline y se cierra con su ×.
   const hayCuentaSeleccionada = useSimuladorStore(s => s.clienteSeleccionado !== null)
-  const mas = hayConfidencial ? [...MAS, { v: 'confidencial' as Vista, label: '🔒 Disponibilidad' }] : MAS
+  const mas = hayConfidencial ? [...MAS, { v: 'confidencial' as Vista, label: 'Disponibilidad' }] : MAS
   const hayEscenario = useSimuladorStore(s => s.escenarioBase !== null)
   const panelEscenario = useUIStore(s => s.panelEscenario)
   useEffect(() => { if (vista === 'confidencial' && !hayConfidencial) setVista('timeline') }, [vista, hayConfidencial, setVista])
@@ -109,7 +109,7 @@ export default function App() {
             recorta el nombre de la casa antes que un control: el logo sigue identificando la
             app y ningún botón se rompe ni desaparece. */}
         <span style={{ fontWeight: 700, fontSize: 13, color: 'var(--ink)', letterSpacing: '-0.01em', whiteSpace: 'nowrap', flexShrink: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>
-          Hidalgo <span style={{ color: 'var(--gris)', fontWeight: 400, fontStyle: 'italic' }}>&amp;</span> Asociados
+          Hidalgo <span style={{ color: 'var(--t2)', fontWeight: 400, fontStyle: 'italic' }}>&amp;</span> Asociados
         </span>
 
         <div style={{ width: 1, height: 20, background: 'var(--line)', flexShrink: 0 }} />
@@ -214,7 +214,7 @@ function MenuMas({ items, vista, onElegir }: { items: { v: Vista; label: string 
   return (
     <div ref={ref} style={{ position: 'relative' }}>
       <button onClick={() => setAbierto(a => !a)} style={pestana(!!activa)} aria-expanded={abierto} title="Insights, Equipo, el video del resumen y Disponibilidad">
-        {activa ? activa.label : 'Más'} <span style={{ fontSize: 9 }}>▾</span>
+        {activa ? activa.label : 'Más'} <span style={{ fontSize: 12 }}>▾</span>
       </button>
       {abierto && (
         <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, zIndex: 100, minWidth: 190, background: 'var(--white)', border: '1px solid var(--line)', borderRadius: 12, boxShadow: 'var(--sh)', padding: 6, display: 'flex', flexDirection: 'column', gap: 2 }}>

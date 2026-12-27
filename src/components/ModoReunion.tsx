@@ -40,7 +40,7 @@ export function ModoReunion() {
           return (
             <button key={c.num} type="button" onClick={() => setCap(c.num)} aria-current={activo ? 'step' : undefined}
               style={{ textAlign: 'left', padding: '14px 16px 16px', borderRadius: 14, cursor: 'pointer', font: 'inherit', background: activo ? 'var(--ink)' : 'var(--paper)', border: `2px solid ${activo ? 'var(--ink)' : 'var(--line-soft)'}` }}>
-              <span style={{ display: 'block', fontSize: 12, fontWeight: 800, letterSpacing: '0.08em', color: activo ? 'var(--celeste)' : 'var(--celeste-deeper)' }}>{c.num}</span>
+              <span style={{ display: 'block', fontSize: 12, fontWeight: 800, color: activo ? 'var(--celeste-sobre-ink)' : 'var(--celeste-deeper)' }}>{c.num}</span>
               <span style={{ display: 'block', fontSize: 15, fontWeight: 700, color: activo ? 'var(--white)' : 'var(--t2)', marginTop: 2 }}>{c.pregunta}</span>
               <span style={{ display: 'block', fontSize: 20, fontWeight: 800, color: activo ? 'var(--white)' : 'var(--ink)', marginTop: 6, lineHeight: 1.2 }}>{c.respuesta}</span>
             </button>
@@ -83,7 +83,7 @@ export function ModoReunion() {
         </div>
         {ahora.length > 0 && (
           <div style={{ marginTop: 26 }}>
-            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--celeste-deeper)' }}>En curso ahora</div>
+            <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--celeste-deeper)' }}>En curso ahora</div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 10 }}>
               {ahora.map(a => (
                 <div key={a.nombre} style={{ padding: '12px 16px', borderRadius: 12, background: 'var(--paper)', border: '1px solid var(--line-soft)', minWidth: 200 }}>
@@ -150,7 +150,7 @@ export function ModoReunion() {
                 })}
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: `repeat(${meses.length}, minmax(0, 1fr))`, gap: 6, marginTop: 4 }}>
-                {meses.map(m => <span key={m} className="num" style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--t2)', textAlign: 'center', lineHeight: 1.25 }}>{mesCorto(m)}<span style={{ display: 'block', color: 'var(--ink)' }}>{carga[p.id]?.[m] ?? 0}</span></span>)}
+                {meses.map(m => <span key={m} className="num" style={{ fontSize: 12, fontWeight: 700, color: 'var(--t2)', textAlign: 'center', lineHeight: 1.25 }}>{mesCorto(m)}<span style={{ display: 'block', color: 'var(--ink)' }}>{carga[p.id]?.[m] ?? 0}</span></span>)}
               </div>
             </div>
           ))}

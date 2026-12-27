@@ -75,9 +75,9 @@ Las vistas de antes del rediseño, que siguen igual salvo lo dicho arriba:
   abrir (se sacó el ▸) ni flechas en modo cuenta. Cada fase de armado de la línea se **arrastra
   entera** (`moverFaseCuenta`: mueve solo esa fase, las demás quedan y si choca sale en rojo),
   se **estira o achica del borde derecho** (las horas quedan, cambian las horas por día, y queda
-  fijada con 📌) y con un **clic abre su recuadro** (`RecuadroFase.tsx`, `editarFaseCuenta`):
+  fijada a mano) y con un **clic abre su recuadro** (`RecuadroFase.tsx`, `editarFaseCuenta`):
   fechas de la fase, horas de cada persona y por día, reparto "Como la plantilla" / "Mitad y
-  mitad" / "A mano" (el total nunca cambia) y el 📌 "Mantener estos días". Las vacaciones de
+  mitad" / "A mano" (el total nunca cambia) y "Mantener estos días". Las vacaciones de
   quien hace la fase, adentro de su barra, son una raya rosa abajo de la fase: hueco, no rojo.
   El **tope de "En paralelo" se cambia con − y +** al lado del número
   (`setTopeParalelo`: escribe `reglas_calendario.max_cuentas_en_paralelo`, recalcula y entra en
@@ -159,7 +159,7 @@ otra; así importar un plan exportado no lo cambia. Tareas de una fase a más de
 `SEPARACION_TRAMOS_HABILES` (15) hábiles son tramos distintos y no se juntan (la corrida de
 septiembre del v3 y su repaso de meses después). Con el v3 el resultado de las reglas es el mismo
 juntado que en tareas. Lo que se pierde es el orden de adentro de la fase.
-**📌 `Asignacion.fijada`**: la fase conserva su duración cuando se rearma el calendario o se mueve
+**`Asignacion.fijada`**: la fase conserva su duración cuando se rearma el calendario o se mueve
 la cuenta de mes (el planificador nivelado solo busca dónde arrancarla; "Recalcular duraciones"
 no la toca). Se prende sola al estirarla o achicarla y se maneja en el recuadro.
 
@@ -262,7 +262,7 @@ las vacaciones de quien la hace y esos días son hueco), el tope de cuentas en p
 el blackout de configuración y una cuenta abierta como máximo
 `reglas_calendario.max_meses_cuenta_abierta` meses (default 4). Las tareas de armado van hacia
 adelante por `predecesoras` y, si la persona no tiene lugar, se estiran con menos horas por día
-(nunca se suman horas; una fijada con 📌 no se estira); el cierre va pegado al límite antes del
+(nunca se suman horas; una fijada a mano no se estira); el cierre va pegado al límite antes del
 corte; la duración nominal de la cuenta es el camino más largo por predecesoras (las barras de
 una fase van en paralelo, ya no se suman); la primera liquidación
 (`_fase: 'Liquidacion en vivo'`) arranca en el corte y dura hasta el 5° hábil del mes siguiente
@@ -316,6 +316,10 @@ Sin datos reales, nunca nombres en el seed: viven en el JSON local de Willy.
 (`tieneRolPara`). Cada fase muestra a quién pasársela y qué pasaría (`simularReasignacion`,
 mismo mecanismo que la tira de meses). "Pasar fases a otra persona" en Equipo hace el traspaso
 en bloque (`traspasarFases`): solo cambia `persona_id`, fechas y horas quedan igual.
+
+**Marca en pantalla:** Plus Jakarta Sans, sin mayúsculas sostenidas y con íconos de línea
+(`src/components/Icono.tsx`), nunca emojis. Lo relleno con texto encima usa `--accion` /
+`--accion-tx`; `--celeste` queda para líneas y bordes. `--t3` es texto; para un relleno gris, `--neutro`.
 
 ## 3. Las reglas (`src/rules.ts`)
 

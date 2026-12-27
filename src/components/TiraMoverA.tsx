@@ -76,7 +76,7 @@ export function TiraMoverA({ proyectoId, top, posicion }: {
             onClick={ev => { ev.stopPropagation(); elegir(d) }}
             style={{
               position: 'absolute', left: pos.x + 2, width: pos.w - 4, top: 8, height: 30, boxSizing: 'border-box', pointerEvents: 'auto',
-              borderRadius: 8, border: `1.5px solid ${e.bd}`, background: e.bg, color: e.tx, font: 'inherit', fontSize: 11.5, fontWeight: 800,
+              borderRadius: 8, border: `1.5px solid ${e.bd}`, background: e.bg, color: e.tx, font: 'inherit', fontSize: 12, fontWeight: 800,
               cursor: d.actual || d.estado === 'gris' ? 'default' : 'pointer', whiteSpace: 'nowrap', overflow: 'hidden', padding: 0,
             }}>
             {corto ? `${corto} ${signo}` : signo}
@@ -84,7 +84,7 @@ export function TiraMoverA({ proyectoId, top, posicion }: {
         )
       })}
       {aviso && (
-        <div className="num" style={{ position: 'absolute', top: 40, left: Math.min(...destinos.map(d => posicion(d.mes)?.x ?? Infinity)) + 4, right: 8, fontSize: 11, fontWeight: 600, color: 'var(--t1)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', pointerEvents: 'none' }}>{aviso}</div>
+        <div className="num" style={{ position: 'absolute', top: 40, left: Math.min(...destinos.map(d => posicion(d.mes)?.x ?? Infinity)) + 4, right: 8, fontSize: 12, fontWeight: 600, color: 'var(--t1)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', pointerEvents: 'none' }}>{aviso}</div>
       )}
     </div>
   )

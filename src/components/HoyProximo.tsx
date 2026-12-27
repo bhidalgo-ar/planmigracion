@@ -91,13 +91,13 @@ export function HoyProximo() {
           <Columna titulo="El equipo, próximas 8 semanas" bajada="% de la capacidad de cada semana.">
             <div style={{ display: 'grid', gridTemplateColumns: `58px repeat(${d.semanas.length}, minmax(0, 1fr))`, gap: 3, alignItems: 'center' }}>
               <span />
-              {d.semanas.map(s => <span key={s} className="num" title={`Semana del ${ddmm(s)}`} style={{ fontSize: 10, fontWeight: 700, color: 'var(--t2)', textAlign: 'center', lineHeight: 1.1 }}>{s.slice(8)}<span style={{ display: 'block', fontWeight: 600 }}>/{s.slice(5, 7)}</span></span>)}
+              {d.semanas.map(s => <span key={s} className="num" title={`Semana del ${ddmm(s)}`} style={{ fontSize: 12, fontWeight: 700, color: 'var(--t2)', textAlign: 'center', lineHeight: 1.1 }}>{s.slice(8)}<span style={{ display: 'block', fontWeight: 600 }}>/{s.slice(5, 7)}</span></span>)}
               {d.equipo.map(p => [
                 <span key={`${p.alias}-n`} style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--t1)' }}>{p.alias}</span>,
                 ...p.pcts.map((v, i) => {
                   const fondo = v == null ? 'var(--line-soft)' : v > 100 ? 'var(--error-bg)' : v >= 85 ? 'var(--warn-bg)' : v >= 60 ? 'rgba(0,172,212,0.26)' : v >= 30 ? 'rgba(0,172,212,0.13)' : 'var(--line-soft)'
                   const texto = v == null ? 'var(--t3)' : v > 100 ? 'var(--error-tx)' : v >= 85 ? 'var(--warn-tx)' : 'var(--ink)'
-                  return <span key={`${p.alias}-${i}`} className="num" style={{ height: 30, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11.5, fontWeight: 800, background: fondo, color: texto }}>{v ?? '—'}</span>
+                  return <span key={`${p.alias}-${i}`} className="num" style={{ height: 30, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 800, background: fondo, color: texto }}>{v ?? '—'}</span>
                 }),
               ])}
             </div>
@@ -141,4 +141,4 @@ function Vacio({ children }: { children: ReactNode }) {
   return <div style={{ fontSize: 13, color: 'var(--t2)' }}>{children}</div>
 }
 
-const h2: CSSProperties = { margin: 0, fontSize: 12, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--celeste-deeper)' }
+const h2: CSSProperties = { margin: 0, fontSize: 12, fontWeight: 800, color: 'var(--celeste-deeper)' }

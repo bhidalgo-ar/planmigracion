@@ -33,7 +33,7 @@ export function ModalAgregarCuenta() {
           <label style={lbl}>Inicio del relevamiento</label>
           <input type="date" value={inicio} onChange={e => e.target.value && setInicio(e.target.value)} style={inp} />
         </div>
-        <p style={{ fontSize: 11.5, color: 'var(--t3)', margin: 0, lineHeight: 1.5 }}>
+        <p style={{ fontSize: 12, color: 'var(--t3)', margin: 0, lineHeight: 1.5 }}>
           Se crean 3 fases encadenadas (Relevamiento → Configuración → Pruebas) autoasignadas por rol/skill. La complejidad queda <strong>sin definir</strong>: la completás a mano.
         </p>
         <button onClick={handleAdd} disabled={!nombre.trim()} style={{ ...addBtn, opacity: nombre.trim() ? 1 : 0.5 }}>+ Crear cuenta</button>
@@ -42,6 +42,6 @@ export function ModalAgregarCuenta() {
   )
 }
 
-const lbl: CSSProperties = { display: 'block', fontSize: 10.5, fontWeight: 700, color: 'var(--t2)', marginBottom: 5, textTransform: 'uppercase', letterSpacing: 0.5 }
+const lbl: CSSProperties = { display: 'block', fontSize: 12, fontWeight: 700, color: 'var(--t2)', marginBottom: 5 }
 const inp: CSSProperties = { width: '100%', padding: '8px 11px', border: '1.5px solid var(--line)', borderRadius: 8, fontSize: 14, background: 'var(--white)', color: 'var(--ink)' }
-const addBtn: CSSProperties = { padding: '9px', border: 'none', borderRadius: 9999, background: 'var(--celeste)', color: '#fff', cursor: 'pointer', fontSize: 13.5, fontWeight: 700 }
+const addBtn: CSSProperties = { padding: '9px', border: 'none', borderRadius: 9999, background: 'var(--accion)', color: 'var(--accion-tx)', cursor: 'pointer', fontSize: 13.5, fontWeight: 700 }

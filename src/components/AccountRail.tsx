@@ -1,4 +1,5 @@
 import { useMemo, type CSSProperties } from 'react'
+import { Ic } from './Icono'
 import { useSimuladorStore } from '../store'
 import { tierDe, TIER_LABEL, type Tier } from '../insightsEquipo'
 
@@ -60,14 +61,14 @@ export function AccountRail() {
       <div style={{ padding: '10px 12px', borderBottom: '1px solid var(--line)', background: 'var(--white)', display: 'flex', flexDirection: 'column', gap: 8 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <span style={{ fontWeight: 700, fontSize: 13, color: 'var(--t2)' }}>{cuentas.length} cuentas</span>
-          <button onClick={toggleSortCuentas} style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 11, fontWeight: 600, color: 'var(--t3)', padding: '0 2px' }}
+          <button onClick={toggleSortCuentas} style={{ border: 'none', background: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 600, color: 'var(--t3)', padding: '0 2px' }}
             title={sortCuentas === 'fecha' ? 'Ordenado por fecha de inicio (clic para A-Z)' : 'Ordenado A-Z (clic para fecha)'}>
-            {sortCuentas === 'fecha' ? '📅 Fecha' : 'A-Z'}
+            {sortCuentas === 'fecha' ? 'Fecha' : 'A-Z'}
           </button>
         </div>
         <div style={{ display: 'flex', gap: 6 }}>
-          <button onClick={() => abrirModal('equipo')} style={railBtn} title="Gestionar equipo">👥 Equipo</button>
-          <button onClick={() => abrirModal('cuenta')} style={{ ...railBtn, background: 'var(--celeste)', color: '#fff', border: 'none' }} title="Agregar cuenta">+ Cuenta</button>
+          <button onClick={() => abrirModal('equipo')} style={railBtn} title="Gestionar equipo"><Ic n="personas" /> Equipo</button>
+          <button onClick={() => abrirModal('cuenta')} style={{ ...railBtn, background: 'var(--accion)', color: 'var(--accion-tx)', border: 'none' }} title="Agregar cuenta">+ Cuenta</button>
         </div>
       </div>
 
@@ -97,7 +98,7 @@ export function AccountRail() {
                   <span style={{ display: 'block', fontSize: 13.5, fontWeight: activo ? 700 : 500, color: 'var(--ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {proyecto.nombre}
                   </span>
-                  <span style={{ fontSize: 10.5, color: 'var(--t3)' }}>
+                  <span style={{ fontSize: 12, color: 'var(--t3)' }}>
                     {primeraFase ? `desde ${formatFechaCorta(primeraFase)}` : 'sin planificar'}
                   </span>
                 </span>
@@ -120,7 +121,7 @@ export function AccountRail() {
       </div>
 
       {/* Nota de privacidad (regla dura) */}
-      <div style={{ padding: '8px 12px', borderTop: '1px solid var(--line)', fontSize: 9.5, color: 'var(--t3)', lineHeight: 1.4 }}>
+      <div style={{ padding: '8px 12px', borderTop: '1px solid var(--line)', fontSize: 12, color: 'var(--t3)', lineHeight: 1.4 }}>
         Solo alias y nombres comerciales. Sin datos personales.
       </div>
     </div>
@@ -133,5 +134,5 @@ const railBtn: CSSProperties = {
 }
 
 function badge(bg: string): CSSProperties {
-  return { fontSize: 9.5, background: bg, color: '#fff', borderRadius: 4, padding: '1px 5px', fontWeight: 600 }
+  return { fontSize: 12, background: bg, color: '#fff', borderRadius: 4, padding: '1px 5px', fontWeight: 600 }
 }

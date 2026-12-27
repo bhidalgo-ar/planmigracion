@@ -21,7 +21,7 @@ export function BarraEscenario() {
   if (!escenarioBase) return null
   return (
     <div role="status" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px 12px', padding: '6px 14px', background: 'var(--warn-bg)', borderBottom: '1px solid var(--warn-bd)', flexShrink: 0 }}>
-      <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--warn-tx)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Escenario</span>
+      <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--warn-tx)' }}>Escenario</span>
       <span style={{ fontSize: 12.5, color: 'var(--t1)', minWidth: 0 }}>Estás mirando una prueba, no el plan: {resumen}.</span>
       <div style={{ marginLeft: 'auto', display: 'flex', gap: 6, flexWrap: 'wrap' }}>
         {vista !== 'timeline' && <button type="button" onClick={() => { setPanelEscenario(true); setVista('timeline') }} style={boton}>Palancas</button>}
