@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Ic } from './Icono'
 import { addDays, parseISO } from 'date-fns'
 import { format } from 'date-fns'
 import { es } from 'date-fns/locale'
@@ -163,8 +164,8 @@ export function ResumenEjecutivo() {
       style={{ position: 'fixed', inset: 0, background: 'rgba(10,19,30,0.55)', zIndex: 100, display: 'flex', flexDirection: 'column', alignItems: 'center', overflowY: 'auto', padding: '24px 16px' }}>
       {/* Chrome (no se imprime) */}
       <div className="reporte-chrome" onClick={e => e.stopPropagation()} style={{ display: 'flex', gap: 8, marginBottom: 14, position: 'sticky', top: 0 }}>
-        <button onClick={copiar} style={btn}>{copiado ? '✓ Copiado' : '📋 Copiar para mail'}</button>
-        <button onClick={() => window.print()} style={{ ...btn, background: 'var(--celeste)', color: '#fff', border: 'none' }}>🖨 Imprimir / Guardar PDF</button>
+        <button onClick={copiar} style={btn}>{copiado ? '✓ Copiado' : <><Ic n="lista" /> Copiar para mail</>}</button>
+        <button onClick={() => window.print()} style={{ ...btn, background: 'var(--accion)', color: 'var(--accion-tx)', border: 'none' }}><Ic n="imprimir" /> Imprimir / Guardar PDF</button>
         <button onClick={() => setResumen(false)} style={btn}>Cerrar</button>
       </div>
 
@@ -185,12 +186,12 @@ function Hoja({ titulo, children }: { titulo: string; children: ReactNode }) {
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, borderBottom: '3px solid #00ACD4', paddingBottom: 12, marginBottom: 18 }}>
         <div style={{ width: 38, height: 38, borderRadius: '50%', background: '#00ACD4', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 13, flexShrink: 0 }}>H&amp;A</div>
         <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 10.5, color: '#8C837B', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>Hidalgo &amp; Asociados · Migración Meta 4 → Axton</div>
+          <div style={{ fontSize: 10.5, color: '#5B6E86', fontWeight: 700, letterSpacing: '0.04em' }}>Hidalgo &amp; Asociados · Migración Meta 4 → Axton</div>
           <div style={{ fontSize: 15, fontWeight: 700, color: '#15263D' }}>{titulo}</div>
         </div>
       </div>
       {children}
-      <div style={{ marginTop: 22, paddingTop: 10, borderTop: '1px solid #E7E6E6', fontSize: 9, color: '#8FA3BA', display: 'flex', justifyContent: 'space-between' }}>
+      <div style={{ marginTop: 22, paddingTop: 10, borderTop: '1px solid #E7E6E6', fontSize: 9, color: '#5B6E86', display: 'flex', justifyContent: 'space-between' }}>
         <span>Hidalgo &amp; Asociados · info_ar@bhidalgo.com.ar · +54 11 2284 2031</span>
         <span>Simulador de Migración · planificación previa, la ejecución sigue en Monday</span>
       </div>
@@ -204,7 +205,7 @@ function PaginaMemo({ resumen, d, hoyTxt }: { resumen: ReturnType<typeof derivar
   const nMeses = resumen.meses.length
   return (
     <Hoja titulo="Dónde está la migración y qué hay que decidir">
-      <p style={{ ...pTxt, fontSize: 11, color: '#8FA3BA' }}>Para Manuel Rossi · preparado por Willy Esposito · {hoyTxt} · una carilla</p>
+      <p style={{ ...pTxt, fontSize: 11, color: '#5B6E86' }}>Para Manuel Rossi · preparado por Willy Esposito · {hoyTxt} · una carilla</p>
 
       <p style={pTxt}>
         Hoy hay <b>{resumen.yaEnAxton} cuentas en Axton</b> de las {resumen.total} que liquida el equipo de payroll.
@@ -256,7 +257,7 @@ function PaginaMemo({ resumen, d, hoyTxt }: { resumen: ReturnType<typeof derivar
           ))}
         </tbody>
       </table>
-      <p style={{ fontSize: 9, color: '#8FA3BA', marginTop: 6 }}>
+      <p style={{ fontSize: 9, color: '#5B6E86', marginTop: 6 }}>
         Gris = cuenta ya configurada, sale sin pasar por fases en el simulador. Margen = días hábiles entre la
         actualización final (el cierre) y el corte de novedades del cliente; en negrita cuando queda ajustado.
       </p>
@@ -292,7 +293,7 @@ function PaginaDecisiones({ resumen, d, decisionTexto, onCampo }: {
       ))}
 
       <div style={comentario}>
-        <div style={{ fontWeight: 700, color: '#00ACD4', fontSize: 10.5, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 4 }}>
+        <div style={{ fontWeight: 700, color: '#007896', fontSize: 10.5, letterSpacing: '0.04em', marginBottom: 4 }}>
           Para la charla, sin decisión todavía
         </div>
         <p style={{ ...pTxt, margin: 0 }}>
@@ -307,10 +308,10 @@ function PaginaDecisiones({ resumen, d, decisionTexto, onCampo }: {
           <h2 style={hSub}>Otros avisos del motor de reglas</h2>
           {otras.map(k => (
             <div key={k} style={{ marginBottom: 8 }}>
-              <div style={{ fontSize: 10.5, fontWeight: 700, color: '#15263D' }}>{REGLA_NOMBRE[k]} <span style={{ color: '#8FA3BA', fontWeight: 400 }}>({d.porRegla[k].length})</span></div>
+              <div style={{ fontSize: 10.5, fontWeight: 700, color: '#15263D' }}>{REGLA_NOMBRE[k]} <span style={{ color: '#5B6E86', fontWeight: 400 }}>({d.porRegla[k].length})</span></div>
               <ul style={{ margin: '2px 0 0', paddingLeft: 18 }}>
                 {d.porRegla[k].slice(0, 4).map((m: string, i: number) => <li key={i} style={{ fontSize: 9.5, color: '#4A6080', lineHeight: 1.5 }}>{m}</li>)}
-                {d.porRegla[k].length > 4 && <li style={{ fontSize: 9.5, color: '#8FA3BA' }}>… y {d.porRegla[k].length - 4} más</li>}
+                {d.porRegla[k].length > 4 && <li style={{ fontSize: 9.5, color: '#5B6E86' }}>… y {d.porRegla[k].length - 4} más</li>}
               </ul>
             </div>
           ))}
@@ -326,7 +327,7 @@ function DecisionCard({ n, categoria, titulo, quePasa, id, texto, onCampo }: {
 }) {
   return (
     <div style={dec}>
-      <div style={{ fontSize: 10, fontWeight: 700, color: '#00ACD4', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Decisión {n} · {categoria}</div>
+      <div style={{ fontSize: 10, fontWeight: 700, color: '#007896', letterSpacing: '0.04em' }}>Decisión {n} · {categoria}</div>
       <div style={{ fontSize: 13, fontWeight: 700, color: '#15263D', margin: '2px 0 6px' }}>{titulo}</div>
       <DecRow label="Qué pasa"><span>{quePasa}</span></DecRow>
       <DecRow label="Opciones">
@@ -348,7 +349,7 @@ function DecisionCard({ n, categoria, titulo, quePasa, id, texto, onCampo }: {
 function DecRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div style={{ display: 'flex', gap: 10, marginBottom: 4, alignItems: 'flex-start' }}>
-      <div style={{ width: 84, flexShrink: 0, fontSize: 9.5, fontWeight: 700, color: '#4A6080', textTransform: 'uppercase', letterSpacing: '0.03em', paddingTop: 2 }}>{label}</div>
+      <div style={{ width: 84, flexShrink: 0, fontSize: 9.5, fontWeight: 700, color: '#4A6080', letterSpacing: '0.03em', paddingTop: 2 }}>{label}</div>
       <div style={{ flex: 1, fontSize: 10.5, color: '#1E3A5F', lineHeight: 1.45 }}>{children}</div>
     </div>
   )
@@ -385,7 +386,7 @@ function PaginaCapacidad({ d, hoyTxt }: { d: any; hoyTxt: string }) {
                   return <td key={s} style={{ ...td, textAlign: 'right', fontWeight: sobre ? 800 : 400, textDecoration: sobre ? 'underline' : 'none' }}>{c ? Math.round(c.horas) : '–'}</td>
                 })}
                 <td style={{ ...td, textAlign: 'right', fontWeight: 700 }}>
-                  {Math.round(f.totalHoras)} h <span style={{ color: '#8FA3BA', fontWeight: 400 }}>/ {Math.round(f.totalCap)} h</span>
+                  {Math.round(f.totalHoras)} h <span style={{ color: '#5B6E86', fontWeight: 400 }}>/ {Math.round(f.totalCap)} h</span>
                 </td>
               </tr>
             ))}
@@ -422,7 +423,7 @@ function PaginaCapacidad({ d, hoyTxt }: { d: any; hoyTxt: string }) {
       ) : (
         <p style={{ ...pTxt, color: '#4A6080' }}>Ninguna semana supera la tolerancia de aviso configurada: no hay semanas para rankear.</p>
       )}
-      <p style={{ fontSize: 9, color: '#8FA3BA', marginTop: 6 }}>
+      <p style={{ fontSize: 9, color: '#5B6E86', marginTop: 6 }}>
         Semanas listadas: por encima del {d.tolPct}% de la capacidad de esa semana, la misma tolerancia de aviso
         de la regla <code>carga_semana</code> y de la banda de carga del Timeline.
       </p>
@@ -435,10 +436,10 @@ function PaginaCapacidad({ d, hoyTxt }: { d: any; hoyTxt: string }) {
 const btn: CSSProperties = { padding: '8px 16px', border: '1.5px solid var(--line)', borderRadius: 9999, background: 'var(--white)', cursor: 'pointer', fontSize: 13, fontWeight: 600, color: 'var(--t1)' }
 const hSub: CSSProperties = { fontSize: 12.5, fontWeight: 700, color: '#15263D', margin: '16px 0 8px' }
 const pTxt: CSSProperties = { fontSize: 11, lineHeight: 1.55, color: '#1E3A5F', margin: '0 0 9px' }
-const th: CSSProperties = { padding: '5px 8px', fontSize: 9.5, color: '#4A6080', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.03em' }
+const th: CSSProperties = { padding: '5px 8px', fontSize: 9.5, color: '#4A6080', fontWeight: 700, letterSpacing: '0.03em' }
 const td: CSSProperties = { padding: '5px 8px', color: '#1E3A5F', verticalAlign: 'top' }
-const chip: CSSProperties = { display: 'inline-block', border: '1px solid #00ACD4', color: '#00ACD4', borderRadius: 9999, padding: '1px 9px', fontSize: 9.5, fontWeight: 700, marginRight: 5, marginBottom: 3 }
-const chipGris: CSSProperties = { border: '1px solid #BFC5CC', color: '#8FA3BA' }
+const chip: CSSProperties = { display: 'inline-block', border: '1px solid #00ACD4', color: '#007896', borderRadius: 9999, padding: '1px 9px', fontSize: 9.5, fontWeight: 700, marginRight: 5, marginBottom: 3 }
+const chipGris: CSSProperties = { border: '1px solid #BFC5CC', color: '#5B6E86' }
 const margenTxt: CSSProperties = { fontSize: 9.5, color: '#4A6080', marginLeft: 6 }
 const margenTxtBajo: CSSProperties = { ...margenTxt, fontWeight: 800, textDecoration: 'underline', color: '#15263D' }
 const dec: CSSProperties = { border: '1px solid #E7E6E6', borderRadius: 8, padding: '10px 14px', marginBottom: 10, breakInside: 'avoid' }

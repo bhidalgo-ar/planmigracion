@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Ic } from './Icono'
 import { format, addDays, parseISO, differenceInDays, getDaysInMonth } from 'date-fns'
 import { es } from 'date-fns/locale'
 import { cascadaIds, useSimuladorStore } from '../store'
@@ -262,7 +263,7 @@ const esHito = (a: Asignacion) => a.tipo === 'Cierre' && !a.es_bloqueo && !esViv
 /** Rayado gris de la liquidación en vivo. */
 const FONDO_VIVO = 'repeating-linear-gradient(135deg, var(--line) 0 5px, var(--line-soft) 5px 10px)'
 /** Gris de las tareas del analista de payroll. */
-const FONDO_PAYROLL = 'var(--t3)'
+const FONDO_PAYROLL = 'var(--neutro)'
 
 // ── Componente ──────────────────────────────────────────────────────────────
 
@@ -983,8 +984,8 @@ export function Timeline() {
                   display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
                   overflow: 'hidden', userSelect: 'none',
                 }}>
-                  {groupLabel && <span style={{ fontSize: 9, fontWeight: 700, color: 'var(--t2)', letterSpacing: '0.08em' }}>{groupLabel}</span>}
-                  {mainLabel  && <span style={{ fontSize: 8, color: isGroupStart ? 'var(--t2)' : 'var(--t3)', fontWeight: isGroupStart ? 600 : 400 }}>{mainLabel}</span>}
+                  {groupLabel && <span style={{ fontSize: 10, fontWeight: 700, color: 'var(--t2)' }}>{groupLabel}</span>}
+                  {mainLabel  && <span style={{ fontSize: 10, color: isGroupStart ? 'var(--t2)' : 'var(--t3)', fontWeight: isGroupStart ? 600 : 400 }}>{mainLabel}</span>}
                 </div>
               )
             })}
@@ -1011,7 +1012,7 @@ export function Timeline() {
           return (
             <div style={{ position: 'sticky', top: HEADER_H, height: bandaH, zIndex: 25, background: 'var(--white)', borderBottom: '2px solid var(--line)', boxShadow: '0 4px 12px rgba(30,58,95,0.06)', display: 'flex' }}>
               <div style={{ position: 'sticky', left: 0, top: 0, width: NAME_W, flexShrink: 0, zIndex: 20 }}>
-                <div style={{ height: BANDA_HDR, background: 'var(--paper)', borderRight: '2px solid var(--line)', borderBottom: '1px solid var(--line-soft)', display: 'flex', alignItems: 'center', paddingLeft: 12, fontSize: 9.5, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--celeste-dark)' }}
+                <div style={{ height: BANDA_HDR, background: 'var(--paper)', borderRight: '2px solid var(--line)', borderBottom: '1px solid var(--line-soft)', display: 'flex', alignItems: 'center', paddingLeft: 12, fontSize: 9.5, fontWeight: 700, color: 'var(--celeste-dark)' }}
                   title="Horas planificadas contra la capacidad de cada persona. Verde: por debajo del 85 % de su capacidad. Ámbar: entre el 85 % y el 100 %. Rojo: se pasa. A nivel Mes, el número es el promedio de las semanas y el ⚠ avisa si alguna se pasó aunque el promedio no lo diga.">
                   Carga por {etiquetaZoom}
                 </div>
@@ -1023,7 +1024,7 @@ export function Timeline() {
                     <button type="button" aria-label="Bajar el tope" title="Bajar el tope de cuentas en paralelo"
                       onMouseDown={e => e.stopPropagation()} onClick={() => setTopeParalelo(topeEquipo - 1)} disabled={topeEquipo <= 1}
                       style={BTN_TOPE}>−</button>
-                    <span style={{ minWidth: 12, textAlign: 'center', fontSize: 11, fontWeight: 700, color: 'var(--t1)' }}>{topeEquipo}</span>
+                    <span style={{ minWidth: 12, textAlign: 'center', fontSize: 12, fontWeight: 700, color: 'var(--t1)' }}>{topeEquipo}</span>
                     <button type="button" aria-label="Subir el tope" title="Subir el tope de cuentas en paralelo"
                       onMouseDown={e => e.stopPropagation()} onClick={() => setTopeParalelo(topeEquipo + 1)} disabled={topeEquipo >= 20}
                       style={BTN_TOPE}>+</button>
@@ -1052,7 +1053,7 @@ export function Timeline() {
                       style={{ position: 'absolute', left: x1, width: w, top: BANDA_HDR + (FILAS_EQUIPO + i) * BANDA_ROW + 4, height: BANDA_ROW - 8, zIndex: 2,
                         background: 'var(--vacaciones-tint)', border: '1px dashed var(--vacaciones)', borderRadius: 6,
                         display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-                      {w > 64 && <span style={{ fontSize: 9, fontWeight: 700, color: 'var(--vacaciones)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>vacaciones</span>}
+                      {w > 64 && <span style={{ fontSize: 9, fontWeight: 700, color: 'var(--vacaciones)' }}>vacaciones</span>}
                     </div>
                   )
                 }))}
@@ -1071,7 +1072,7 @@ export function Timeline() {
                       style={{ position: 'absolute', left: x1 + w / 2 - BANDA_DOT / 2, top, width: BANDA_DOT, height: BANDA_DOT, borderRadius: 6, zIndex: 3,
                         background: est === 'ok' ? 'var(--white)' : color, border: `1.5px solid ${color}`,
                         display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <span className="num" style={{ fontSize: 10, lineHeight: 1, fontWeight: 800, color: est === 'ok' ? color : '#fff' }}>{c.max}</span>
+                      <span className="num" style={{ fontSize: 10, lineHeight: 1, fontWeight: 800, color: est === 'ok' ? color : est === 'tope' ? '#15263D' : '#fff' }}>{c.max}</span>
                     </div>
                   )
                 })}
@@ -1104,7 +1105,7 @@ export function Timeline() {
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                       }}>
                       {pct !== null ? (
-                        <span className="num" style={{ fontSize: 8, lineHeight: 1, fontWeight: 800, color: '#fff' }}>{pct}</span>
+                        <span className="num" style={{ fontSize: pct > 99 ? 9 : 10, lineHeight: 1, fontWeight: 800, color: estado === 'rojo' ? '#fff' : '#15263D' }}>{pct}</span>
                       ) : c.horas > 0 ? (
                         <span style={{ fontSize: 9, lineHeight: 1, fontWeight: 800, color: '#fff' }}>!</span>
                       ) : null}
@@ -1128,15 +1129,15 @@ export function Timeline() {
                       background: 'var(--white)', border: '1px solid var(--celeste-border)', borderRadius: 10, boxShadow: 'var(--sh)', padding: '10px 12px',
                     }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
-                        <span style={{ fontSize: 10.5, fontWeight: 800, color: 'var(--celeste-dark)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                        <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--celeste-dark)' }}>
                           {fila.persona.alias} · {etiquetaCelda(celda.fecha)}{pct !== null ? ` · ${pct} %` : ''}
                         </span>
                         <button onClick={() => setPopoverCarga(null)} style={{ border: 'none', background: 'transparent', color: 'var(--t3)', cursor: 'pointer', fontSize: 13, lineHeight: 1, padding: 2 }}>✕</button>
                       </div>
                       {celda.porCuenta.length === 0 ? (
-                        <div style={{ fontSize: 11.5, color: 'var(--t3)' }}>Sin cuenta asociada.</div>
+                        <div style={{ fontSize: 12, color: 'var(--t3)' }}>Sin cuenta asociada.</div>
                       ) : celda.porCuenta.map(([pid, h]) => (
-                        <div key={pid} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11.5, padding: '2px 0' }}>
+                        <div key={pid} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, padding: '2px 0' }}>
                           <span style={{ color: 'var(--t1)' }}>{proyectoPorId.get(pid)?.nombre ?? (pid === SIN_CUENTA ? 'Sin cuenta' : pid)}</span>
                           <span className="num" style={{ fontWeight: 700, color: 'var(--ink)' }}>{Math.round(h)} h</span>
                         </div>
@@ -1235,7 +1236,7 @@ export function Timeline() {
           {/* Línea de hoy (celeste) */}
           {hoyX !== null && (
             <div style={{ position: 'absolute', top: 0, left: hoyX, height: bodyH, borderLeft: '2px solid var(--celeste)', zIndex: 5, pointerEvents: 'none' }}>
-              <span style={{ position: 'absolute', top: 2, left: 4, fontSize: 9, fontWeight: 700, color: '#fff', background: 'var(--celeste)', padding: '1px 6px', borderRadius: 9999, whiteSpace: 'nowrap' }}>
+              <span style={{ position: 'absolute', top: 2, left: 4, fontSize: 9, fontWeight: 700, color: 'var(--accion-tx)', background: 'var(--accion)', padding: '1px 6px', borderRadius: 9999, whiteSpace: 'nowrap' }}>
                 Hoy
               </span>
             </div>
@@ -1314,12 +1315,12 @@ export function Timeline() {
                 {conTira && (
                   <div onMouseDown={e => e.stopPropagation()}
                     style={{ position: 'absolute', top: (topDeFila.get(f.id) ?? 0) + alto, left: 0, width: NAME_W, height: TIRA_H, boxSizing: 'border-box', padding: '8px 10px 0 11px', background: 'linear-gradient(var(--celeste-dim), var(--celeste-dim)), var(--white)', borderRight: '2px solid var(--line)', borderBottom: '1px solid var(--line-soft)', borderLeft: '3px solid var(--celeste)', pointerEvents: 'auto', display: 'flex', flexDirection: 'column', gap: 4 }}>
-                    <span style={{ fontSize: 11.5, fontWeight: 800, color: 'var(--celeste-deeper)' }}>Mover {f.titulo} a</span>
+                    <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--celeste-deeper)' }}>Mover {f.titulo} a</span>
                     <span style={{ display: 'flex', gap: 6 }}>
                       <button type="button" onClick={() => setDetalleCuenta(!detalleCuenta)} title="Panel de la cuenta: renombrar, tareas por persona y qué cambió con el último movimiento"
-                        style={{ font: 'inherit', fontSize: 10.5, fontWeight: 700, padding: '2px 8px', borderRadius: 9999, border: '1px solid var(--celeste-border)', background: detalleCuenta ? 'var(--celeste)' : 'var(--white)', color: detalleCuenta ? '#fff' : 'var(--celeste-dark)', cursor: 'pointer' }}>Detalle</button>
+                        style={{ font: 'inherit', fontSize: 12, fontWeight: 700, padding: '2px 8px', borderRadius: 9999, border: '1px solid var(--celeste-border)', background: detalleCuenta ? 'var(--accion)' : 'var(--white)', color: detalleCuenta ? 'var(--accion-tx)' : 'var(--celeste-dark)', cursor: 'pointer' }}>Detalle</button>
                       <button type="button" onClick={() => seleccionarCliente(null)} title="Cerrar la tira"
-                        style={{ font: 'inherit', fontSize: 10.5, fontWeight: 700, padding: '2px 8px', borderRadius: 9999, border: '1px solid var(--line)', background: 'var(--white)', color: 'var(--t2)', cursor: 'pointer' }}>Cerrar</button>
+                        style={{ font: 'inherit', fontSize: 12, fontWeight: 700, padding: '2px 8px', borderRadius: 9999, border: '1px solid var(--line)', background: 'var(--white)', color: 'var(--t2)', cursor: 'pointer' }}>Cerrar</button>
                     </span>
                   </div>
                 )}
@@ -1362,10 +1363,10 @@ export function Timeline() {
                     )}
                   </div>
                   {p.rol && (
-                    <span style={{ fontSize: compacta ? 8.5 : 9.5, fontWeight: 700, letterSpacing: '0.07em', color: 'var(--celeste-dark)' }}>{ROL_LABEL[p.rol]}</span>
+                    <span style={{ fontSize: compacta ? 8.5 : 9.5, fontWeight: 700, color: 'var(--celeste-dark)' }}>{ROL_LABEL[p.rol]}</span>
                   )}
                   {!compacta && (
-                    <span style={{ fontSize: 10.5, color: 'var(--t3)', whiteSpace: 'nowrap' }}>
+                    <span style={{ fontSize: 12, color: 'var(--t3)', whiteSpace: 'nowrap' }}>
                       {st && st.fases > 0
                         ? `${st.fases} fase${st.fases !== 1 ? 's' : ''} · ${st.cuentas} cuenta${st.cuentas !== 1 ? 's' : ''}`
                         : 'sin carga'}
@@ -1477,8 +1478,8 @@ export function Timeline() {
               : filete
               ? `${item.asig?._tarea ?? (item.asig?._fase === 'Payroll previa' ? 'Payroll: previa con el cliente' : 'Payroll: validación con el cliente')} · ${quienes}\n${item.inicio} → ${item.fin}`
               : item.kind === 'fase'
-              ? `${TIPO_LABEL[item.tipo]} de ${proyectoPorId.get(item.filaId)?.nombre ?? item.filaId} · ${item.personaIds.map(pid => aliasPorId.get(pid) ?? pid).join(', ')}\n${item.inicio} → ${item.fin}${item.asigIds.some(id => fijadas.has(id)) ? ' · 📌 fijada a mano' : ''}\nArrastrar = mover solo esta fase · borde derecho = estirar o achicar · clic = horas y reparto`
-              : `${item.esBloqueo ? (item.asig!._nombre ?? item.tipo) : nombreTarea(item.asig!)} · ${aliasPorId.get(item.asig!.persona_id) ?? item.asig!.persona_id}\n${item.asig!.inicio} → ${item.asig!.fin} · ${item.asig!.duracion_dias} días hábiles${item.esBloqueo ? (item.tipo === 'Vacaciones' ? '\nArrastrar mueve las vacaciones · borde derecho = estirar o achicar · también se editan en 👥 Equipo' : '') : (modoMovimiento === 'estricto'
+              ? `${TIPO_LABEL[item.tipo]} de ${proyectoPorId.get(item.filaId)?.nombre ?? item.filaId} · ${item.personaIds.map(pid => aliasPorId.get(pid) ?? pid).join(', ')}\n${item.inicio} → ${item.fin}${item.asigIds.some(id => fijadas.has(id)) ? ' · fijada a mano' : ''}\nArrastrar = mover solo esta fase · borde derecho = estirar o achicar · clic = horas y reparto`
+              : `${item.esBloqueo ? (item.asig!._nombre ?? item.tipo) : nombreTarea(item.asig!)} · ${aliasPorId.get(item.asig!.persona_id) ?? item.asig!.persona_id}\n${item.asig!.inicio} → ${item.asig!.fin} · ${item.asig!.duracion_dias} días hábiles${item.esBloqueo ? (item.tipo === 'Vacaciones' ? '\nArrastrar mueve las vacaciones · borde derecho = estirar o achicar · también se editan en Equipo' : '') : (modoMovimiento === 'estricto'
                 ? '\nModo estricto: arrastrar mueve esta fase y las siguientes de la cuenta (no las anteriores) · Shift = solo esta tarea · borde derecho = estirar'
                 : '\nModo flexible: arrastrar mueve solo esta tarea · Shift = esta fase y las siguientes · borde derecho = estirar')}`
 
@@ -1511,7 +1512,7 @@ export function Timeline() {
                   }}>{monograma}</span>
                 )}
                 {texto && <span style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', fontWeight: 700 }}>{texto}</span>}
-                {faseEditable && item.asigIds.some(id => fijadas.has(id)) && <span title="Fijada a mano: el planificador conserva estos días" style={{ flexShrink: 0, fontSize: 9 }}>📌</span>}
+                {faseEditable && item.asigIds.some(id => fijadas.has(id)) && <span title="Fijada a mano: el planificador conserva estos días" style={{ flexShrink: 0, fontSize: 9 }}><Ic n="fijar" /></span>}
                 {/* Vacaciones de quien hace la fase, adentro de la fase: son hueco (esos días no lleva horas). */}
                 {faseEditable && !faseArr && item.asigIds.flatMap(id => {
                   const b = asigPorId.get(id)
@@ -1528,7 +1529,7 @@ export function Timeline() {
                 })}
                 {faseEditable && (
                   <div onMouseDown={e => onFaseDown(e, item, 'faseResize')}
-                    title="Estirar o achicar la fase: las horas quedan, cambian las horas por día. Queda fijada (📌)."
+                    title="Estirar o achicar la fase: las horas quedan, cambian las horas por día. Queda fijada."
                     style={{ position: 'absolute', right: 0, top: 0, width: BAR_H > 34 ? 10 : 8, height: '100%', cursor: 'ew-resize', background: 'rgba(255,255,255,0.18)', borderRadius: '0 6px 6px 0' }} />
                 )}
                 {item.kind === 'barra' && (!item.esBloqueo || item.tipo === 'Vacaciones') && (

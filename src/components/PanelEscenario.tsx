@@ -149,7 +149,7 @@ export function PanelEscenario() {
                 </div>
               )
             })}
-            <div style={{ fontSize: 11.5, color: 'var(--t2)', marginTop: 4 }}>Última salida del programa rearmado con cada paso, desde el plan de partida ({ultBase ? mesCorto(ultBase).toLowerCase() : '—'}).</div>
+            <div style={{ fontSize: 12, color: 'var(--t2)', marginTop: 4 }}>Última salida del programa rearmado con cada paso, desde el plan de partida ({ultBase ? mesCorto(ultBase).toLowerCase() : '—'}).</div>
           </div>
         ) : (
           <>
@@ -171,13 +171,13 @@ function Fila({ etiqueta, valor, antes, onMenos, onMas }: { etiqueta: string; va
     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
       <span style={{ flex: 1, fontSize: 12.5, fontWeight: 600, color: 'var(--t1)' }}>{etiqueta}</span>
       <button type="button" aria-label={`Bajar: ${etiqueta}`} onClick={onMenos} style={paso}>−</button>
-      <span className="num" style={{ minWidth: 64, textAlign: 'center', fontSize: 14, fontWeight: 800, color: 'var(--ink)' }}>{valor}{antes && <span style={{ display: 'block', fontSize: 10.5, fontWeight: 600, color: 'var(--t2)' }}>{antes}</span>}</span>
+      <span className="num" style={{ minWidth: 64, textAlign: 'center', fontSize: 14, fontWeight: 800, color: 'var(--ink)' }}>{valor}{antes && <span style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--t2)' }}>{antes}</span>}</span>
       <button type="button" aria-label={`Subir: ${etiqueta}`} onClick={onMas} style={paso}>+</button>
     </div>
   )
 }
 
 const bloque: CSSProperties = { minWidth: 0, background: 'var(--white)', border: '1px solid var(--line)', borderRadius: 12, padding: '10px 14px', display: 'flex', flexDirection: 'column', gap: 8 }
-const eyebrow: CSSProperties = { fontSize: 11, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--celeste-deeper)' }
+const eyebrow: CSSProperties = { fontSize: 12, fontWeight: 800, color: 'var(--celeste-deeper)' }
 const paso: CSSProperties = { font: 'inherit', width: 28, height: 28, borderRadius: 8, border: '1px solid var(--line)', background: 'var(--white)', color: 'var(--t1)', fontSize: 15, fontWeight: 700, cursor: 'pointer', lineHeight: 1, padding: 0 }
 const botonChico: CSSProperties = { font: 'inherit', padding: '6px 12px', borderRadius: 9999, border: '1px solid var(--line)', background: 'var(--white)', color: 'var(--t1)', fontSize: 12, fontWeight: 700, cursor: 'pointer' }

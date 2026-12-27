@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Ic } from './Icono'
 import { useSimuladorStore } from '../store'
 import { useUIStore, type Densidad, type ZoomLevel } from '../uiStore'
 import { MenuPersonas } from './MenuPersonas'
@@ -136,7 +137,7 @@ export function ConfigPanel() {
             {/* Zoom como desplegable: se toca una vez por reunión, no merece cuatro botones. */}
             <div ref={zoomRef} style={{ position: 'relative', flexShrink: 0 }}>
               <button onClick={() => setZoomAbierto(v => !v)} style={{ ...pillBtn, display: 'flex', alignItems: 'center', gap: 5, ...(zoomAbierto ? activePill : {}) }} title="Escala de tiempo del timeline">
-                {zoomLabel} <span style={{ fontSize: 9 }}>▾</span>
+                {zoomLabel} <span style={{ fontSize: 12 }}>▾</span>
               </button>
               {zoomAbierto && (
                 <div style={menuStyle}>
@@ -154,14 +155,14 @@ export function ConfigPanel() {
               title="Por cuenta: una fila por cuenta con sus fases y la carga semanal del equipo debajo. Por persona: una fila por persona.">
               {([['cuenta', 'Cuenta'], ['persona', 'Persona']] as const).map(([v, l]) => (
                 <button key={v} onClick={() => setModoFilas(v)}
-                  style={{ padding: '4px 10px', border: 'none', background: modoFilas === v ? 'var(--celeste)' : 'var(--white)', color: modoFilas === v ? '#fff' : 'var(--t2)', fontSize: 11.5, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                  style={{ padding: '4px 10px', border: 'none', background: modoFilas === v ? 'var(--accion)' : 'var(--white)', color: modoFilas === v ? 'var(--accion-tx)' : 'var(--t2)', fontSize: 12, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}>
                   {l}
                 </button>
               ))}
             </div>
 
             <button onClick={irHoy} style={{ ...pillBtn, display: 'flex', alignItems: 'center', gap: 5, borderColor: 'var(--celeste-border)', color: 'var(--celeste-dark)', flexShrink: 0 }} title="Centrar el timeline en el día de hoy">
-              📍 Hoy
+              <Ic n="hoy" /> Hoy
             </button>
 
             {/* Alto de fila y Expandir suben a la barra: son los dos controles de vista que
@@ -182,7 +183,7 @@ export function ConfigPanel() {
 
             <button onClick={toggleTimelineFull} style={{ ...pillBtn, flexShrink: 0, padding: '4px 8px', ...(timelineFull ? activePill : {}) }}
               title={timelineFull ? 'Expandir timeline: volver a mostrar el panel de la cuenta' : 'Expandir timeline: usar todo el ancho para el calendario'}>
-              ⛶
+              <Ic n="ampliar" />
             </button>
 
             <Divider />
@@ -202,8 +203,8 @@ export function ConfigPanel() {
                   <MenuFila label="Personas"><MenuPersonas /></MenuFila>
                   <MenuFila label="Al mover">
                     <Segmentos>
-                      <Seg activo={modoMovimiento === 'flexible'} onClick={() => setModoMovimiento('flexible')} title="Arrastrar mueve solo la tarea (Shift = esta fase y las siguientes)">⚡ Flexible</Seg>
-                      <Seg activo={modoMovimiento === 'estricto'} onClick={() => setModoMovimiento('estricto')} title="Arrastrar mueve esta fase y las siguientes de la cuenta (Shift = solo esta tarea)">🔗 Estricto</Seg>
+                      <Seg activo={modoMovimiento === 'flexible'} onClick={() => setModoMovimiento('flexible')} title="Arrastrar mueve solo la tarea (Shift = esta fase y las siguientes)"><Ic n="rayo" /> Flexible</Seg>
+                      <Seg activo={modoMovimiento === 'estricto'} onClick={() => setModoMovimiento('estricto')} title="Arrastrar mueve esta fase y las siguientes de la cuenta (Shift = solo esta tarea)"><Ic n="enlace" /> Estricto</Seg>
                     </Segmentos>
                   </MenuFila>
                   <MenuCheck checked={mostrarConflictos} onClick={toggleConflictos}>Resaltar conflictos</MenuCheck>
@@ -214,26 +215,26 @@ export function ConfigPanel() {
                 </>
               )}
               <MenuTitulo>Plan</MenuTitulo>
-              <MenuItem onClick={() => { setMasAbierto(false); abrirModal('equipo') }} title="Personas, jornada, disponibilidad y vacaciones">👥 Equipo</MenuItem>
+              <MenuItem onClick={() => { setMasAbierto(false); abrirModal('equipo') }} title="Personas, jornada, disponibilidad y vacaciones"><Ic n="personas" /> Equipo</MenuItem>
               <MenuItem onClick={() => { setMasAbierto(false); abrirModal('cuenta') }} title="Agregar una cuenta al plan">+ Agregar cuenta</MenuItem>
               <MenuItem onClick={undo} disabled={!historial.length} title="Deshacer el último cambio (Ctrl+Z)">↩ Deshacer</MenuItem>
               <MenuItem onClick={() => { setMasAbierto(false); handleReplanificar() }}
                 title="Rearma las fechas de cada cuenta hacia atrás desde el corte de novedades de su mes de salida: margen mínimo, blackout, lunes y feriados. No cambia quién hace qué ni cuánto dura cada fase.">
-                🧭 Replanificar desde el corte
+                <Ic n="brujula" /> Replanificar desde el corte
               </MenuItem>
               <MenuItem onClick={() => { setMasAbierto(false); handleReplanificarCapacidad() }}
                 title="Rearma cada cuenta que todavía no arrancó con el mes que tiene, buscando dónde entra cada tarea: nadie por encima del 100 % en ningún día, vacaciones, blackout, tope de cuentas en paralelo y máximo de meses abierta. Las que salen antes eligen primero. Avisa cuáles no entran.">
-                🧠 Replanificar respetando capacidad
+                <Ic n="personas" /> Replanificar respetando capacidad
               </MenuItem>
               <MenuItem onClick={() => { setMasAbierto(false); iniciarEscenario(); setPanelEscenario(true); setVista('timeline') }}
                 title="Guarda una copia del plan y abre las palancas: tope de cuentas abiertas, jornada y hasta cuánto puede cargarse cada persona. Nada cambia en el plan hasta que lo aplicás.">
-                🧪 Probar un escenario
+                <Ic n="prueba" /> Probar un escenario
               </MenuItem>
-              <MenuItem onClick={handleAutoPlanificar} title="Encadena Relevamiento → Configuración → Pruebas para las cuentas sin fases, buscando hueco libre.">🪄 Planificar pendientes</MenuItem>
+              <MenuItem onClick={handleAutoPlanificar} title="Encadena Relevamiento → Configuración → Pruebas para las cuentas sin fases, buscando hueco libre."><Ic n="auto" /> Planificar pendientes</MenuItem>
               <MenuItem
                 onClick={() => { setMasAbierto(false); if (asignaciones.length && confirm(`¿Eliminar las ${asignaciones.length} asignaciones? Las cuentas y el equipo se mantienen, pero quedan sin planificar.`)) clearAsignaciones() }}
                 disabled={!asignaciones.length} tono="error" title="Eliminar todas las asignaciones del plan">
-                🗑 Vaciar asignaciones
+                <Ic n="borrar" /> Vaciar asignaciones
               </MenuItem>
               <MenuItem
                 onClick={() => { setMasAbierto(false); if (confirm('¿Resetear al plan original del seed?')) resetToSeed() }}
@@ -245,7 +246,7 @@ export function ConfigPanel() {
               <MenuTitulo>Archivo</MenuTitulo>
               <MenuItem onClick={() => { setMasAbierto(false); handleImport() }} title="Importar plan desde JSON (valida el archivo antes de cargarlo)">↑ Importar</MenuItem>
               <MenuItem onClick={() => { setMasAbierto(false); handleExport() }} title="Exportar plan como JSON">↓ Exportar</MenuItem>
-              <MenuItem onClick={() => { setMasAbierto(false); setResumen(true) }} title="Resumen ejecutivo imprimible, para llevarse de la reunión">📄 Resumen PDF</MenuItem>
+              <MenuItem onClick={() => { setMasAbierto(false); setResumen(true) }} title="Resumen ejecutivo imprimible, para llevarse de la reunión"><Ic n="hoja" /> Resumen PDF</MenuItem>
             </div>
           )}
         </div>
@@ -261,7 +262,7 @@ export function ConfigPanel() {
             el número es lo último que se lee y lo primero que se busca. */}
         <div style={{ display: 'flex', gap: 6, marginLeft: 'auto', flexShrink: 0 }}>
           {rojos > 0 && <span style={chip('var(--error-bg)', 'var(--error-tx)', 'var(--error-bd)')} title={`${rojos} conflicto${rojos !== 1 ? 's' : ''} en el plan`}>⚠ {rojos}</span>}
-          {ambar > 0 && <span style={chip('var(--warn-bg)', 'var(--warn-tx)', 'var(--warn-bd)')} title={`${ambar} aviso${ambar !== 1 ? 's' : ''} en el plan`}>⚡ {ambar}</span>}
+          {ambar > 0 && <span style={chip('var(--warn-bg)', 'var(--warn-tx)', 'var(--warn-bd)')} title={`${ambar} aviso${ambar !== 1 ? 's' : ''} en el plan`}><Ic n="rayo" /> {ambar}</span>}
           {rojos === 0 && ambar === 0 && <span style={chip('var(--ok-bg)', 'var(--ok-tx)', 'var(--ok-bd)')} title="Ninguna regla del plan está en rojo ni en ámbar">✓</span>}
         </div>
     </>
@@ -278,7 +279,7 @@ function MenuDivider() {
 }
 
 function MenuTitulo({ children }: { children: ReactNode }) {
-  return <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--t3)', padding: '4px 10px 0' }}>{children}</div>
+  return <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--t3)', padding: '4px 10px 0' }}>{children}</div>
 }
 
 function MenuFila({ label, children }: { label: string; children: ReactNode }) {
@@ -297,7 +298,7 @@ function Segmentos({ children }: { children: ReactNode }) {
 function Seg({ activo, onClick, title, children }: { activo: boolean; onClick: () => void; title?: string; children: ReactNode }) {
   return (
     <button onClick={onClick} title={title}
-      style={{ padding: '3px 10px', border: 'none', background: activo ? 'var(--celeste)' : 'var(--white)', color: activo ? '#fff' : 'var(--t2)', fontSize: 11.5, fontWeight: 600, cursor: 'pointer' }}>
+      style={{ padding: '3px 10px', border: 'none', background: activo ? 'var(--accion)' : 'var(--white)', color: activo ? 'var(--accion-tx)' : 'var(--t2)', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>
       {children}
     </button>
   )
@@ -312,7 +313,7 @@ function MenuCheck({ checked, onClick, children }: { checked: boolean; onClick: 
     }}
       onMouseEnter={e => { e.currentTarget.style.background = 'var(--paper)' }}
       onMouseLeave={e => { e.currentTarget.style.background = 'transparent' }}>
-      <span style={{ width: 14, height: 14, borderRadius: 4, border: `1.5px solid ${checked ? 'var(--celeste)' : 'var(--line)'}`, background: checked ? 'var(--celeste)' : 'transparent', color: '#fff', fontSize: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+      <span style={{ width: 14, height: 14, borderRadius: 4, border: `1.5px solid ${checked ? 'var(--celeste)' : 'var(--line)'}`, background: checked ? 'var(--accion)' : 'transparent', color: 'var(--accion-tx)', fontSize: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
         {checked ? '✓' : ''}
       </span>
       {children}
@@ -325,7 +326,7 @@ function MenuItem({ children, onClick, disabled, tono, title }: {
 }) {
   return (
     <button onClick={onClick} disabled={disabled} title={title} style={{
-      display: 'flex', alignItems: 'center', textAlign: 'left', width: '100%',
+      display: 'flex', alignItems: 'center', gap: 7, textAlign: 'left', width: '100%',
       padding: '7px 10px', border: 'none', borderRadius: 8, background: 'transparent',
       color: disabled ? 'var(--t3)' : tono === 'error' ? 'var(--error-tx)' : 'var(--t1)',
       fontSize: 12.5, fontWeight: 600, cursor: disabled ? 'default' : 'pointer', opacity: disabled ? 0.5 : 1,
@@ -344,13 +345,13 @@ const menuStyle: CSSProperties = {
 }
 const pillBtn: CSSProperties = {
   padding: '4px 10px', borderWidth: 1.5, borderStyle: 'solid', borderColor: 'var(--line)', borderRadius: 9999, background: 'var(--white)',
-  cursor: 'pointer', fontSize: 11.5, fontWeight: 600, color: 'var(--t2)', whiteSpace: 'nowrap',
+  cursor: 'pointer', fontSize: 12, fontWeight: 600, color: 'var(--t2)', whiteSpace: 'nowrap',
 }
-const activePill: CSSProperties = { background: 'var(--celeste)', color: '#fff', borderColor: 'var(--celeste)' }
+const activePill: CSSProperties = { background: 'var(--accion)', color: 'var(--accion-tx)', borderColor: 'var(--celeste)' }
 const actionBtn: CSSProperties = {
   padding: '5px 12px', borderWidth: 1.5, borderStyle: 'solid', borderColor: 'var(--line)', borderRadius: 9999, background: 'var(--white)',
-  cursor: 'pointer', fontSize: 11.5, fontWeight: 600, color: 'var(--t1)', whiteSpace: 'nowrap', flexShrink: 0,
+  cursor: 'pointer', fontSize: 12, fontWeight: 600, color: 'var(--t1)', whiteSpace: 'nowrap', flexShrink: 0,
 }
 function chip(bg: string, tx: string, bd: string): CSSProperties {
-  return { background: bg, color: tx, border: `1px solid ${bd}`, borderRadius: 9999, padding: '3px 9px', fontSize: 11.5, fontWeight: 700, whiteSpace: 'nowrap' }
+  return { background: bg, color: tx, border: `1px solid ${bd}`, borderRadius: 9999, padding: '3px 9px', fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap' }
 }

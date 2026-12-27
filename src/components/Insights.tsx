@@ -140,7 +140,7 @@ function TrimestresCard({ trimestres, totalPrograma, legacyCount }: {
             {ticks.map(t => (
               <span key={t} className="num" style={{
                 position: 'absolute', bottom: escala(t) - 6, right: 0,
-                fontSize: 10, color: 'var(--t3)', lineHeight: '12px',
+                fontSize: 12, color: 'var(--t3)', lineHeight: '12px',
               }}>{t}</span>
             ))}
           </div>
@@ -166,7 +166,7 @@ function TrimestresCard({ trimestres, totalPrograma, legacyCount }: {
             <div style={{ display: 'flex', marginTop: 6 }}>
               {trimestres.map(t => (
                 <div key={t.key} style={{ flex: 1, textAlign: 'center', minWidth: 0 }}>
-                  <span className="num" style={{ fontSize: 10.5, color: 'var(--t2)', fontWeight: 600 }}>{t.label}</span>
+                  <span className="num" style={{ fontSize: 12, color: 'var(--t2)', fontWeight: 600 }}>{t.label}</span>
                 </div>
               ))}
             </div>
@@ -183,11 +183,11 @@ function LeyendaTrimestres() {
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginBottom: 12, alignItems: 'center' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
         <span style={{ width: 9, height: 9, borderRadius: 2, background: 'var(--viz-axton)', flexShrink: 0 }} />
-        <span style={{ fontSize: 11, color: 'var(--t2)' }}>En Axton</span>
+        <span style={{ fontSize: 12, color: 'var(--t2)' }}>En Axton</span>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
         <span style={{ width: 9, height: 9, borderRadius: 2, background: 'var(--viz-meta4)', flexShrink: 0 }} />
-        <span style={{ fontSize: 11, color: 'var(--t2)' }}>En Meta 4</span>
+        <span style={{ fontSize: 12, color: 'var(--t2)' }}>En Meta 4</span>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
         {/* Mismo glifo que el del gráfico, para que la asociación sea inmediata. */}
@@ -196,7 +196,7 @@ function LeyendaTrimestres() {
           borderLeft: '1.5px solid var(--t2)', borderTop: '1.5px solid var(--t2)',
           borderBottom: '1.5px solid var(--t2)',
         }} />
-        <span style={{ fontSize: 11, color: 'var(--t2)' }}>Migraron en ese trimestre</span>
+        <span style={{ fontSize: 12, color: 'var(--t2)' }}>Migraron en ese trimestre</span>
       </div>
     </div>
   )
@@ -280,7 +280,7 @@ function Columna({ t, escala, colW, legacyCount }: {
           {/* El número va en tinta, no en el color del dato: la asociación la hace el
               corchete que lo toca, no el color de la letra. */}
           <span className="num" style={{
-            fontSize: 11, fontWeight: 800, color: 'var(--t1)', whiteSpace: 'nowrap', lineHeight: 1,
+            fontSize: 12, fontWeight: 800, color: 'var(--t1)', whiteSpace: 'nowrap', lineHeight: 1,
           }}>+{nuevas}</span>
         </div>
       )}
@@ -293,7 +293,7 @@ function TablaTrimestres({ trimestres, legacyCount }: {
 }) {
   return (
     <div style={{ maxHeight: 218, overflowY: 'auto', marginTop: 4 }}>
-      <table className="num" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11.5 }}>
+      <table className="num" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
         <thead>
           <tr>
             <Th align="left">Trim.</Th>
@@ -377,11 +377,11 @@ function MiniCurva({ c }: { c: { personaId: string; alias: string; puntos: Punto
           <polyline points={polyHoras} fill="none" stroke="var(--celeste-deeper)" strokeWidth={2} vectorEffect="non-scaling-stroke" />
         </svg>
       </div>
-      <div className="num" style={{ fontSize: 10.5, color: 'var(--t3)', marginTop: 3, display: 'flex', justifyContent: 'space-between' }}>
+      <div className="num" style={{ fontSize: 12, color: 'var(--t3)', marginTop: 3, display: 'flex', justifyContent: 'space-between' }}>
         <span>{formatFechaCorta(primero.semana)}</span>
         <span>{formatFechaCorta(ultimo.semana)}</span>
       </div>
-      <div style={{ fontSize: 11, color: alcanza ? 'var(--t2)' : 'var(--warn-tx)', marginTop: 3, fontWeight: alcanza ? 400 : 700 }}>
+      <div style={{ fontSize: 12, color: alcanza ? 'var(--t2)' : 'var(--warn-tx)', marginTop: 3, fontWeight: alcanza ? 400 : 700 }}>
         {alcanza ? `Alcanza · sobran ${balance} h` : `No alcanza · faltan ${balance} h`}
       </div>
     </div>
@@ -397,11 +397,11 @@ function Hero({ label, valor, nota, alerta }: { label: string; valor: string; no
       padding: '16px 20px', boxShadow: 'var(--sh-sm)', minWidth: 268, display: 'flex',
       flexDirection: 'column', justifyContent: 'center', gap: 2,
     }}>
-      <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--t2)', textTransform: 'uppercase', letterSpacing: 0.5 }}>{label}</span>
+      <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--t2)' }}>{label}</span>
       {/* Cifra guía: una sola por vista, en la misma sans y con figuras proporcionales. */}
       <span style={{ fontSize: 30, fontWeight: 800, color: 'var(--ink)', lineHeight: 1.1, letterSpacing: '-0.02em' }}>{valor}</span>
-      <span style={{ fontSize: 11.5, color: 'var(--t2)' }}>{nota}</span>
-      {alerta && <span style={{ fontSize: 11, color: 'var(--warn-tx)', fontWeight: 600 }}>⚠ {alerta}</span>}
+      <span style={{ fontSize: 12, color: 'var(--t2)' }}>{nota}</span>
+      {alerta && <span style={{ fontSize: 12, color: 'var(--warn-tx)', fontWeight: 600 }}>⚠ {alerta}</span>}
     </div>
   )
 }
@@ -409,9 +409,9 @@ function Hero({ label, valor, nota, alerta }: { label: string; valor: string; no
 export function Kpi({ label, valor, nota }: { label: string; valor: string | number; nota?: string }) {
   return (
     <div style={{ background: 'var(--white)', border: '1px solid var(--line)', borderRadius: 14, padding: '12px 14px', boxShadow: 'var(--sh-sm)' }}>
-      <div style={{ fontSize: 10.5, fontWeight: 600, color: 'var(--t2)', textTransform: 'uppercase', letterSpacing: 0.5 }}>{label}</div>
+      <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--t2)' }}>{label}</div>
       <div style={{ fontSize: 21, fontWeight: 800, color: 'var(--ink)', marginTop: 3, lineHeight: 1.15 }}>{valor}</div>
-      {nota && <div style={{ fontSize: 10.5, color: 'var(--t3)', marginTop: 1 }}>{nota}</div>}
+      {nota && <div style={{ fontSize: 12, color: 'var(--t3)', marginTop: 1 }}>{nota}</div>}
     </div>
   )
 }
@@ -424,7 +424,7 @@ export function Card({ titulo, subtitulo, accion, children }: {
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 12 }}>
         <div style={{ minWidth: 0 }}>
           <h3 style={{ margin: 0, fontSize: 14, fontWeight: 700, color: 'var(--ink)' }}>{titulo}</h3>
-          {subtitulo && <div style={{ fontSize: 11, color: 'var(--t3)', marginTop: 2 }}>{subtitulo}</div>}
+          {subtitulo && <div style={{ fontSize: 12, color: 'var(--t3)', marginTop: 2 }}>{subtitulo}</div>}
         </div>
         {accion && <div style={{ marginLeft: 'auto', flexShrink: 0 }}>{accion}</div>}
       </div>
@@ -440,7 +440,7 @@ export function Leyenda({ series }: { series: Array<{ key: string; label: string
       {series.map(s => (
         <div key={s.key} style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
           <span style={{ width: 9, height: 9, borderRadius: 2, background: s.color, flexShrink: 0 }} />
-          <span style={{ fontSize: 11, color: 'var(--t2)' }}>{s.label}</span>
+          <span style={{ fontSize: 12, color: 'var(--t2)' }}>{s.label}</span>
         </div>
       ))}
     </div>
@@ -452,8 +452,8 @@ function BotonTabla({ activo, onClick }: { activo: boolean; onClick: () => void 
     <button onClick={onClick} title={activo ? 'Ver el gráfico' : 'Ver los números exactos'}
       style={{
         padding: '3px 10px', border: '1.5px solid var(--line)', borderRadius: 9999,
-        background: activo ? 'var(--celeste)' : 'var(--white)', color: activo ? '#fff' : 'var(--t2)',
-        fontSize: 11, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
+        background: activo ? 'var(--accion)' : 'var(--white)', color: activo ? 'var(--accion-tx)' : 'var(--t2)',
+        fontSize: 12, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
       }}>
       {activo ? 'Gráfico' : 'Tabla'}
     </button>
@@ -465,7 +465,7 @@ export const Vacio = ({ children }: { children: ReactNode }) => (
 )
 
 export function Th({ children, align = 'right' }: { children: ReactNode; align?: 'left' | 'right' }) {
-  return <th style={{ textAlign: align, padding: '4px 6px', fontSize: 10, fontWeight: 700, color: 'var(--t3)', textTransform: 'uppercase', letterSpacing: 0.4 }}>{children}</th>
+  return <th style={{ textAlign: align, padding: '4px 6px', fontSize: 12, fontWeight: 700, color: 'var(--t3)' }}>{children}</th>
 }
 
 export function Td({ children, align = 'right' }: { children: ReactNode; align?: 'left' | 'right' }) {

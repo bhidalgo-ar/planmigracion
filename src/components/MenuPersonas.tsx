@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { Ic } from './Icono'
 import { useSimuladorStore } from '../store'
 import { aplicarOrdenYFiltro, useUIStore } from '../uiStore'
 
@@ -43,7 +44,7 @@ export function MenuPersonas() {
       <button onClick={() => setAbierto(v => !v)}
         style={{ ...pillBtn, ...(abierto || filtrando ? activePill : {}) }}
         title="Elegir qué personas se ven en el timeline y en qué orden">
-        👥 Personas {filtrando ? `${visibles.length}/${personas.length}` : ''}
+        <Ic n="personas" /> Personas {filtrando ? `${visibles.length}/${personas.length}` : ''}
       </button>
 
       {abierto && (
@@ -99,12 +100,12 @@ const pillBtn: CSSProperties = {
   padding: '4px 11px', borderWidth: 1.5, borderStyle: 'solid', borderColor: 'var(--line)', borderRadius: 9999, background: 'var(--white)',
   cursor: 'pointer', fontSize: 12, fontWeight: 600, color: 'var(--t2)',
 }
-const activePill: CSSProperties = { background: 'var(--celeste)', color: '#fff', borderColor: 'var(--celeste)' }
+const activePill: CSSProperties = { background: 'var(--accion)', color: 'var(--accion-tx)', borderColor: 'var(--celeste)' }
 const miniBtn: CSSProperties = {
   flex: 1, padding: '4px 6px', border: '1.5px solid var(--line)', borderRadius: 8, background: 'var(--white)',
-  cursor: 'pointer', fontSize: 11, fontWeight: 600, color: 'var(--t2)', whiteSpace: 'nowrap',
+  cursor: 'pointer', fontSize: 12, fontWeight: 600, color: 'var(--t2)', whiteSpace: 'nowrap',
 }
 const flechaBtn: CSSProperties = {
   width: 22, height: 22, border: '1px solid var(--line)', borderRadius: 6, background: 'var(--white)',
-  cursor: 'pointer', fontSize: 11, fontWeight: 700, color: 'var(--t2)', lineHeight: 1, padding: 0, flexShrink: 0,
+  cursor: 'pointer', fontSize: 12, fontWeight: 700, color: 'var(--t2)', lineHeight: 1, padding: 0, flexShrink: 0,
 }

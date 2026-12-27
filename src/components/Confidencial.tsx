@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { Ic } from './Icono'
 import { useSimuladorStore } from '../store'
 import { ticketsMeta4Piso } from '../capacidad'
 import { nombreMes } from '../rules'
@@ -14,7 +15,7 @@ const COLOR_FRENTE: Record<Frente, string> = {
   axton_soporte: 'var(--viz-axton)',
   migracion: 'var(--viz-config)',
   toyota: 'var(--viz-relev)',
-  otros: 'var(--t3)',
+  otros: 'var(--neutro)',
 }
 
 /** 'Sep 26' a partir de '2026-09'. */
@@ -59,16 +60,16 @@ export function Confidencial() {
     return (
       <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--lienzo)', padding: 24 }}>
         <form onSubmit={onSubmit} style={{ background: 'var(--white)', border: '1px solid var(--line)', borderRadius: 14, padding: 24, boxShadow: 'var(--sh)', width: 360, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div style={{ fontSize: 28, textAlign: 'center' }}>🔒</div>
+          <div style={{ fontSize: 28, textAlign: 'center' }}><Ic n="candado" /></div>
           <h3 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: 'var(--ink)', textAlign: 'center' }}>Disponibilidad</h3>
           <p style={{ margin: 0, fontSize: 12, color: 'var(--t2)', lineHeight: 1.5, textAlign: 'center' }}>
             Datos confidenciales del equipo de payroll. El desbloqueo dura hasta que recargués o cerrés esta pestaña del navegador.
           </p>
           <input type="password" value={clave} onChange={e => setClave(e.target.value)} placeholder="Contraseña" autoFocus
             style={{ padding: '9px 12px', borderRadius: 8, border: `1.5px solid ${error ? 'var(--error)' : 'var(--line)'}`, fontSize: 14, background: 'var(--paper)', color: 'var(--ink)' }} />
-          {error && <span style={{ fontSize: 11.5, color: 'var(--error-tx)' }}>{error}</span>}
+          {error && <span style={{ fontSize: 12, color: 'var(--error-tx)' }}>{error}</span>}
           <button type="submit" disabled={verificando || !clave}
-            style={{ padding: '9px 14px', borderRadius: 9999, border: 'none', background: 'var(--celeste)', color: '#fff', fontWeight: 700, fontSize: 13, cursor: 'pointer', opacity: verificando || !clave ? 0.6 : 1 }}>
+            style={{ padding: '9px 14px', borderRadius: 9999, border: 'none', background: 'var(--accion)', color: 'var(--accion-tx)', fontWeight: 700, fontSize: 13, cursor: 'pointer', opacity: verificando || !clave ? 0.6 : 1 }}>
             {verificando ? 'Verificando…' : 'Desbloquear'}
           </button>
         </form>
@@ -102,9 +103,9 @@ function VistaConfidencial({ personas, proyectos, asignaciones, config, onCerrar
     <div style={{ height: '100%', overflowY: 'auto', overflowX: 'hidden', background: 'var(--lienzo)' }}>
       {/* Aviso fijo arriba de la vista */}
       <div style={{ position: 'sticky', top: 0, zIndex: 5, background: 'var(--error)', color: '#fff', padding: '7px 24px', fontSize: 12.5, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 10 }}>
-        🔒 Datos confidenciales, no compartir pantalla.
+        <Ic n="candado" /> Datos confidenciales, no compartir pantalla.
         <span style={{ fontWeight: 400, opacity: 0.9 }}>Solo viven en el JSON local; no están en el repo ni en el deploy.</span>
-        <button onClick={onCerrar} style={{ marginLeft: 'auto', border: '1px solid rgba(255,255,255,0.6)', background: 'transparent', color: '#fff', borderRadius: 9999, padding: '3px 12px', fontSize: 11.5, cursor: 'pointer', fontWeight: 600 }}>
+        <button onClick={onCerrar} style={{ marginLeft: 'auto', border: '1px solid rgba(255,255,255,0.6)', background: 'transparent', color: '#fff', borderRadius: 9999, padding: '3px 12px', fontSize: 12, cursor: 'pointer', fontWeight: 600 }}>
           Bloquear
         </button>
       </div>
@@ -130,7 +131,7 @@ function VistaConfidencial({ personas, proyectos, asignaciones, config, onCerrar
             <div style={{ display: 'grid', gridTemplateColumns: `92px repeat(${meses.length}, minmax(0, 1fr))`, columnGap: 4, rowGap: 12, alignItems: 'end', position: 'relative' }}>
               <span />
               {meses.map(m => (
-                <span key={m} className="num" style={{ fontSize: 10, fontWeight: 700, color: m === desde ? 'var(--error-tx)' : 'var(--t3)', textAlign: 'center', whiteSpace: 'nowrap', overflow: 'hidden' }}>
+                <span key={m} className="num" style={{ fontSize: 12, fontWeight: 700, color: m === desde ? 'var(--error-tx)' : 'var(--t3)', textAlign: 'center', whiteSpace: 'nowrap', overflow: 'hidden' }}>
                   {mesCorto(m)}
                 </span>
               ))}
@@ -145,7 +146,7 @@ function VistaConfidencial({ personas, proyectos, asignaciones, config, onCerrar
           subtitulo="Los tickets por mes son la vara: cada cuenta que sale se lleva sus tickets de Meta 4 y los trae a Axton. Susi gana día para migración a medida que Meta 4 se vacía; Moni lo pierde a medida que Axton se llena. Cuentas: las del programa (con POF y Finadiet) en Meta 4; las que ya tienen tickets Axton hoy más las que entran.">
           {!hayTickets ? (
             <div style={{ fontSize: 12, color: 'var(--warn-tx)', lineHeight: 1.5 }}>
-              <strong>[FALTA]</strong> la ticketera en el plan (<code style={{ fontSize: 11 }}>config.soporte_tickets</code>): tickets del año por cuenta y herramienta, leídos de la Ticketera Soporte de monday. Sin eso no se estima nada.
+              <strong>[FALTA]</strong> la ticketera en el plan (<code style={{ fontSize: 12 }}>config.soporte_tickets</code>): tickets del año por cuenta y herramienta, leídos de la Ticketera Soporte de monday. Sin eso no se estima nada.
             </div>
           ) : soporte.length === 0 ? <Vacio>Sin meses de programa.</Vacio> : (
             <div style={{ display: 'flex', gap: 28, marginTop: 6 }}>
@@ -174,7 +175,7 @@ function VistaConfidencial({ personas, proyectos, asignaciones, config, onCerrar
             </div>
           ) : <Vacio>El bloque no trae `transicion_susana`.</Vacio>}
           {config.equipo_confidencial?.transicion_susana?._nota && (
-            <div style={{ marginTop: 8, fontSize: 11.5, color: 'var(--t2)', fontStyle: 'italic' }}>{config.equipo_confidencial.transicion_susana._nota}</div>
+            <div style={{ marginTop: 8, fontSize: 12, color: 'var(--t2)', fontStyle: 'italic' }}>{config.equipo_confidencial.transicion_susana._nota}</div>
           )}
         </Card>
       </div>
@@ -189,7 +190,7 @@ function Fila({ f, H, idxTransicion }: { f: ReturnType<typeof filasReparto>[numb
     <>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 1, alignSelf: 'center' }}>
         <span style={{ fontSize: 12.5, fontWeight: 800, color: 'var(--ink)' }}>{f.alias}</span>
-        <span className="num" style={{ fontSize: 10, color: 'var(--t3)' }}>{f.horasDia} h/día{f.calculada ? ' · calculada' : ''}</span>
+        <span className="num" style={{ fontSize: 12, color: 'var(--t3)' }}>{f.horasDia} h/día{f.calculada ? ' · calculada' : ''}</span>
       </div>
       {f.meses.map((m, i) => {
         const total = FRENTES.reduce((s, k) => s + (m.frentes[k] ?? 0), 0)
@@ -199,7 +200,7 @@ function Fila({ f, H, idxTransicion }: { f: ReturnType<typeof filasReparto>[numb
             title={m.vacio ? `${f.alias} · ${nombreMes(m.mes)}: sin datos` : FRENTES.filter(k => m.frentes[k] != null).map(k => `${FRENTE_LABEL[k]} ${Math.round((m.frentes[k] ?? 0) * 100)} %`).join(' · ') + (m.faltas.length ? ` · [FALTA] ${m.faltas.join(', ')}` : '')}>
             {m.vacio ? (
               <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-                <span style={{ fontSize: 9, color: 'var(--t3)', paddingBottom: 2 }}>—</span>
+                <span style={{ fontSize: 12, color: 'var(--t3)', paddingBottom: 2 }}>—</span>
               </div>
             ) : (
               <div style={{ position: 'absolute', left: '12%', right: '12%', bottom: 0, height: Math.round(Math.min(1, total) * ALTO_BARRA), display: 'flex', flexDirection: 'column-reverse', borderRadius: '3px 3px 0 0', overflow: 'hidden', background: total === 0 ? 'transparent' : undefined }}>
@@ -209,10 +210,10 @@ function Fila({ f, H, idxTransicion }: { f: ReturnType<typeof filasReparto>[numb
               </div>
             )}
             {m.conFaltas && (
-              <span title={`[FALTA] ${m.faltas.join(', ')}`} style={{ position: 'absolute', top: 0, left: 0, right: 0, textAlign: 'center', fontSize: 9, fontWeight: 800, color: 'var(--warn-tx)' }}>[FALTA]</span>
+              <span title={`[FALTA] ${m.faltas.join(', ')}`} style={{ position: 'absolute', top: 0, left: 0, right: 0, textAlign: 'center', fontSize: 12, fontWeight: 800, color: 'var(--warn-tx)' }}>[FALTA]</span>
             )}
             {!m.vacio && total > 0 && !m.conFaltas && (
-              <span className="num" style={{ position: 'absolute', top: 0, left: 0, right: 0, textAlign: 'center', fontSize: 9.5, fontWeight: migracion != null ? 700 : 400, color: migracion != null ? 'var(--celeste-deeper)' : 'var(--t3)' }}>
+              <span className="num" style={{ position: 'absolute', top: 0, left: 0, right: 0, textAlign: 'center', fontSize: 12, fontWeight: migracion != null ? 700 : 400, color: migracion != null ? 'var(--celeste-deeper)' : 'var(--t3)' }}>
                 {Math.round((migracion ?? total) * 100)} %
               </span>
             )}
@@ -241,7 +242,7 @@ function PanelSoporte({ titulo, sub, meses, tickets, cuentas, disp, colorBarra, 
   return (
     <div style={{ flex: 1, minWidth: 0 }}>
       <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--ink)' }}>{titulo}</div>
-      <div style={{ fontSize: 11.5, color: 'var(--t2)', lineHeight: 1.5, marginBottom: 8 }}>{sub}</div>
+      <div style={{ fontSize: 12, color: 'var(--t2)', lineHeight: 1.5, marginBottom: 8 }}>{sub}</div>
       <div style={{ position: 'relative' }}>
         <div style={{ display: 'flex', gap: 4, alignItems: 'flex-end' }}>
           {meses.map(s => {
@@ -250,9 +251,9 @@ function PanelSoporte({ titulo, sub, meses, tickets, cuentas, disp, colorBarra, 
             return (
               <div key={s.mes} style={{ flex: 1, minWidth: 0, position: 'relative', height: TOP + HP + PIE }}>
                 <div style={{ position: 'absolute', left: '20%', right: '20%', bottom: PIE, height: hb, background: colorBarra, borderRadius: '3px 3px 0 0', opacity: 0.85 }} />
-                <div className="num" style={{ position: 'absolute', left: 0, right: 0, bottom: PIE + hb + 3, textAlign: 'center', fontSize: 10, fontWeight: 700, color: 'var(--t2)' }}>{tk === null ? '[FALTA]' : Math.round(tk)}</div>
-                <div className="num" style={{ position: 'absolute', left: 0, right: 0, bottom: 20, textAlign: 'center', fontSize: 10.5, fontWeight: 800, color: 'var(--ink)' }}>{cuentas(s)} ctas</div>
-                <div className="num" style={{ position: 'absolute', left: 0, right: 0, bottom: 2, textAlign: 'center', fontSize: 10, color: 'var(--t3)' }}>{mesCorto(s.mes)}</div>
+                <div className="num" style={{ position: 'absolute', left: 0, right: 0, bottom: PIE + hb + 3, textAlign: 'center', fontSize: 12, fontWeight: 700, color: 'var(--t2)' }}>{tk === null ? '[FALTA]' : Math.round(tk)}</div>
+                <div className="num" style={{ position: 'absolute', left: 0, right: 0, bottom: 20, textAlign: 'center', fontSize: 12, fontWeight: 800, color: 'var(--ink)' }}>{cuentas(s)} ctas</div>
+                <div className="num" style={{ position: 'absolute', left: 0, right: 0, bottom: 2, textAlign: 'center', fontSize: 12, color: 'var(--t3)' }}>{mesCorto(s.mes)}</div>
               </div>
             )
           })}
@@ -265,12 +266,12 @@ function PanelSoporte({ titulo, sub, meses, tickets, cuentas, disp, colorBarra, 
           return (
             <div key={meses[i].mes} style={{ position: 'absolute', left: `${p.x}%`, top: 0, pointerEvents: 'none' }}>
               <div style={{ position: 'absolute', left: -4, top: top - 4, width: 8, height: 8, borderRadius: '50%', background: colorLinea, border: '1.5px solid var(--white)', boxShadow: `0 0 0 1px ${colorLinea}` }} />
-              <div className="num" style={{ position: 'absolute', left: -16, width: 32, top: top - 20, textAlign: 'center', fontSize: 10, fontWeight: 800, color: colorLinea }}>{Math.round(p.d * 100)}</div>
+              <div className="num" style={{ position: 'absolute', left: -16, width: 32, top: top - 20, textAlign: 'center', fontSize: 12, fontWeight: 800, color: colorLinea }}>{Math.round(p.d * 100)}</div>
             </div>
           )
         })}
       </div>
-      <div style={{ display: 'flex', gap: 14, marginTop: 6, fontSize: 11, color: 'var(--t2)' }}>
+      <div style={{ display: 'flex', gap: 14, marginTop: 6, fontSize: 12, color: 'var(--t2)' }}>
         <span><span style={{ display: 'inline-block', width: 9, height: 9, borderRadius: 2, background: colorBarra, marginRight: 5, verticalAlign: -1 }} />Tickets por mes (barra)</span>
         <span><span style={{ display: 'inline-block', width: 9, height: 9, borderRadius: '50%', background: colorLinea, marginRight: 5, verticalAlign: -1 }} />{etiquetaLinea} (línea, % del día)</span>
       </div>
@@ -287,10 +288,10 @@ function RankingCuentas({ filas }: { filas: import('../confidencial').FilaRankin
         <div key={f.clave} style={{ display: 'flex', alignItems: 'center', gap: 10, opacity: f.esPiso ? 0.75 : 1 }}>
           <div style={{ width: 128, flex: 'none', minWidth: 0 }}>
             <div style={{ fontSize: 12, fontWeight: 700, color: f.esPiso ? 'var(--t2)' : 'var(--ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{f.alias}</div>
-            <div style={{ fontSize: 9.5, color: 'var(--t3)' }}>{f.esPiso ? 'no migra' : f.mesSale ? `sale ${nombreMes(f.mesSale).slice(0, 3).toLowerCase()}-${f.mesSale.slice(2, 4)}` : '[FALTA: mes de salida]'}</div>
+            <div style={{ fontSize: 12, color: 'var(--t3)' }}>{f.esPiso ? 'no migra' : f.mesSale ? `sale ${nombreMes(f.mesSale).slice(0, 3).toLowerCase()}-${f.mesSale.slice(2, 4)}` : '[FALTA: mes de salida]'}</div>
           </div>
           <div style={{ flex: 1, height: 15, background: 'var(--line-soft)', borderRadius: 4, overflow: 'hidden' }}>
-            <div style={{ width: `${Math.max(2, (f.ticketsMes / max) * 100)}%`, height: '100%', background: f.esPiso ? 'var(--t3)' : 'var(--celeste)', borderRadius: 4 }} />
+            <div style={{ width: `${Math.max(2, (f.ticketsMes / max) * 100)}%`, height: '100%', background: f.esPiso ? 'var(--neutro)' : 'var(--celeste)', borderRadius: 4 }} />
           </div>
           <div className="num" style={{ width: 62, flex: 'none', textAlign: 'right', fontSize: 12, fontWeight: 800, color: 'var(--ink)' }}>{f.ticketsMes.toFixed(1)}/mes</div>
         </div>
@@ -299,7 +300,7 @@ function RankingCuentas({ filas }: { filas: import('../confidencial').FilaRankin
   )
 }
 
-const COLOR_REPARTO = ['var(--celeste)', 'var(--celeste-deeper)', 'var(--t3)', 'var(--warn)', 'var(--line)']
+const COLOR_REPARTO = ['var(--celeste)', 'var(--celeste-deeper)', 'var(--neutro)', 'var(--warn)', 'var(--line)']
 
 /** Barra apilada + leyenda: quién se lleva qué porción de los tickets Meta4 hoy. */
 function RepartoHoy({ filas }: { filas: import('../confidencial').FilaRepartoHistorico[] }) {
@@ -308,12 +309,12 @@ function RepartoHoy({ filas }: { filas: import('../confidencial').FilaRepartoHis
       <div style={{ display: 'flex', height: 30, borderRadius: 8, overflow: 'hidden', marginBottom: 12 }}>
         {filas.map((f, i) => (
           <div key={f.id} title={`${f.alias} · ${Math.round(f.pct * 100)} %`}
-            style={{ flex: Math.max(f.pct, 0.01), background: COLOR_REPARTO[i % COLOR_REPARTO.length], display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 11, fontWeight: 800 }}>
+            style={{ flex: Math.max(f.pct, 0.01), background: COLOR_REPARTO[i % COLOR_REPARTO.length], display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 12, fontWeight: 800 }}>
             {f.pct >= 0.06 ? `${Math.round(f.pct * 100)}%` : ''}
           </div>
         ))}
       </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 18px', fontSize: 11.5, color: 'var(--t2)' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 18px', fontSize: 12, color: 'var(--t2)' }}>
         {filas.map((f, i) => (
           <span key={f.id}>
             <span style={{ display: 'inline-block', width: 9, height: 9, borderRadius: 2, background: COLOR_REPARTO[i % COLOR_REPARTO.length], marginRight: 5, verticalAlign: -1 }} />

@@ -39,7 +39,7 @@ export function PanelInsights() {
         }}
         title={insightsAbierto ? 'Ocultar insights' : 'Mostrar insights'}
       >
-        <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--t2)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+        <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--t2)' }}>
           Insights del plan
         </span>
         {!insightsAbierto && (
@@ -48,7 +48,7 @@ export function PanelInsights() {
             {faltaAlgo && ` · ${r.sinPlanificar.length + r.incompletas.length} cuenta(s) con tareas sin asignar`}
           </span>
         )}
-        <span style={{ marginLeft: 'auto', fontSize: 11, color: 'var(--t3)', fontWeight: 600 }}>
+        <span style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--t3)', fontWeight: 600 }}>
           {insightsAbierto ? '▾ ocultar' : '▴ mostrar'}
         </span>
       </button>
@@ -160,7 +160,7 @@ function Tile({ titulo, tono = 'neutro', children }: { titulo: string; tono?: To
       background: 'var(--paper)', border: `1.5px solid ${BORDE[tono]}`, borderRadius: 12,
       padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: 5, minWidth: 0,
     }}>
-      <span style={{ fontSize: 10.5, fontWeight: 700, color: 'var(--t2)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+      <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--t2)' }}>
         {titulo}
       </span>
       {children}
@@ -178,7 +178,7 @@ function Dato({ children, tono = 'neutro' }: { children: ReactNode; tono?: Tono 
 
 function Nota({ children, tono = 'neutro' }: { children: ReactNode; tono?: Tono }) {
   return (
-    <span style={{ fontSize: 11, lineHeight: 1.45, color: tono === 'neutro' ? 'var(--t2)' : TEXTO[tono] }}>
+    <span style={{ fontSize: 12, lineHeight: 1.45, color: tono === 'neutro' ? 'var(--t2)' : TEXTO[tono] }}>
       {children}
     </span>
   )
@@ -195,7 +195,7 @@ function Chips({ children }: { children: ReactNode }) {
 function Chip({ children, onClick, tono, title }: { children: ReactNode; onClick: () => void; tono: Tono; title?: string }) {
   const style: CSSProperties = {
     border: `1px solid ${BORDE[tono]}`, color: TEXTO[tono], background: 'var(--white)',
-    borderRadius: 9999, padding: '3px 10px', fontSize: 11, fontWeight: 600, cursor: 'pointer',
+    borderRadius: 9999, padding: '3px 10px', fontSize: 12, fontWeight: 600, cursor: 'pointer',
     maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
   }
   return <button onClick={onClick} title={title} style={style}>{children}</button>

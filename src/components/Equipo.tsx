@@ -44,7 +44,7 @@ export function Equipo() {
             ? <MatrizCard m={d.matriz} />
             : (
               <div style={{ fontSize: 12, color: 'var(--warn-tx)', lineHeight: 1.5 }}>
-                <strong>[FALTA]</strong> la distribución de clientes por analista. Se extrae en modo lectura de la Matrix Complejidad Clientes (monday, board 6552205482) y se pega en <code style={{ fontSize: 11 }}>config.insumos.equipo_payroll_hoy.filas</code>. Hasta entonces esta tarjeta no dibuja nada.
+                <strong>[FALTA]</strong> la distribución de clientes por analista. Se extrae en modo lectura de la Matrix Complejidad Clientes (monday, board 6552205482) y se pega en <code style={{ fontSize: 12 }}>config.insumos.equipo_payroll_hoy.filas</code>. Hasta entonces esta tarjeta no dibuja nada.
               </div>
             )}
         </Card>
@@ -90,18 +90,18 @@ function MatrizCard({ m }: { m: MatrizAnalistas }) {
         <div />
         {m.totales.map(t => (
           <div key={t.mes} style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--ink)' }}>{mesCorto(t.mes)}</div>
-            <div style={{ fontSize: 10, fontWeight: 700, color: 'var(--viz-vivo)', lineHeight: 1.3, minHeight: 26 }}>{t.salen.join(', ')}</div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--ink)' }}>{mesCorto(t.mes)}</div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--ok-tx)', lineHeight: 1.3, minHeight: 26 }}>{t.salen.join(', ')}</div>
           </div>
         ))}
-        <div style={{ fontSize: 9.5, fontWeight: 700, color: 'var(--t3)', textTransform: 'uppercase', letterSpacing: '0.06em', textAlign: 'center', alignSelf: 'end', lineHeight: 1.3 }}>Meses en<br />dos sistemas</div>
+        <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--t3)', textAlign: 'center', alignSelf: 'end', lineHeight: 1.3 }}>Meses en<br />dos sistemas</div>
 
         {m.filas.map(f => <FilaMatriz key={f.analista} f={f} maxCuentas={maxCuentas} />)}
       </div>
 
       {/* Totales de cartera */}
       <div style={{ display: 'grid', gridTemplateColumns: cols, columnGap: 6, marginTop: 8, paddingTop: 8, borderTop: '1px solid var(--line-soft)' }}>
-        <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--t2)', alignSelf: 'center' }}>Total cartera</div>
+        <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--t2)', alignSelf: 'center' }}>Total cartera</div>
         {m.totales.map(t => (
           <div key={t.mes} className="num" style={{ textAlign: 'center', fontSize: 11, color: 'var(--t2)', lineHeight: 1.4 }}>
             <b style={{ color: 'var(--ok-tx)' }}>{t.axton}</b> Axton · <b style={{ color: 'var(--ink)' }}>{t.meta4}</b> Meta 4
@@ -111,7 +111,7 @@ function MatrizCard({ m }: { m: MatrizAnalistas }) {
         <div />
       </div>
 
-      <div style={{ marginTop: 10, fontSize: 11.5, color: 'var(--t2)', lineHeight: 1.5 }}>
+      <div style={{ marginTop: 10, fontSize: 12, color: 'var(--t2)', lineHeight: 1.5 }}>
         {m.soloAxton.length > 0 && <>Siguen 100 % en Axton, sin cambios: {m.soloAxton.map(f => `${f.analista} (${f.cuentasHoy})`).join(', ')}. </>}
         {m.otrosEquipos.length > 0 && <>Las liquida otro equipo de H&A, fuera del equipo de payroll: {m.otrosEquipos.map(o => `${o.cuenta} (${o.equipo})`).join(', ')}. </>}
         {m.sinAnalista.length > 0 && <>Migran pero no tienen fila en la Matrix: {m.sinAnalista.join(', ')} <strong style={{ color: 'var(--warn-tx)' }}>[FALTA: analista]</strong>. </>}
@@ -130,7 +130,7 @@ function FilaMatriz({ f, maxCuentas }: { f: FilaAnalista; maxCuentas: number }) 
     <>
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         <span style={{ fontSize: 13, fontWeight: 800, color: f.analista.startsWith('[FALTA') ? 'var(--warn-tx)' : 'var(--ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{f.analista}</span>
-        <span className="num" style={{ fontSize: 10.5, color: 'var(--t3)' }}>{f.cuentasHoy} cuenta{f.cuentasHoy !== 1 ? 's' : ''} hoy</span>
+        <span className="num" style={{ fontSize: 12, color: 'var(--t3)' }}>{f.cuentasHoy} cuenta{f.cuentasHoy !== 1 ? 's' : ''} hoy</span>
       </div>
       {f.meses.map(c => {
         const m4 = c.meta4.length, ax = c.axton.length
@@ -145,7 +145,7 @@ function FilaMatriz({ f, maxCuentas }: { f: FilaAnalista; maxCuentas: number }) 
               {m4 > 0 && <div style={{ width: `${(m4 / maxCuentas) * 100}%`, background: 'var(--viz-meta4)', borderRadius: 2 }} />}
               {ax > 0 && <div style={{ width: `${(ax / maxCuentas) * 100}%`, background: 'var(--viz-axton)', borderRadius: 2 }} />}
             </div>
-            <div className="num" style={{ fontSize: 10.5, fontWeight: 700, color: 'var(--t2)', whiteSpace: 'nowrap', overflow: 'hidden' }}>
+            <div className="num" style={{ fontSize: 11, fontWeight: 700, color: 'var(--t2)', whiteSpace: 'nowrap', overflow: 'hidden' }}>
               {m4 > 0 && <><span style={{ color: 'var(--ink)' }}>{m4}</span> Meta 4</>}
               {m4 > 0 && ax > 0 && ' · '}
               {ax > 0 && <><span style={{ color: 'var(--ok-tx)' }}>{ax}</span> Axton</>}
@@ -177,8 +177,8 @@ function FilaPersona({ c, frases, violaciones }: {
       {/* La lectura, a la izquierda: total, pico y si se pasa */}
       <div style={{ alignSelf: 'center', minWidth: 0 }}>
         <div style={{ fontSize: 15, fontWeight: 800, color: 'var(--ink)' }}>{c.alias}</div>
-        <div className="num" style={{ fontSize: 11.5, color: 'var(--t2)' }}>{c.total} h en el programa · {c.horasDia} h/día</div>
-        <div style={{ marginTop: 6, fontSize: 11, color: 'var(--t2)', lineHeight: 1.45 }}>
+        <div className="num" style={{ fontSize: 12, color: 'var(--t2)' }}>{c.total} h en el programa · {c.horasDia} h/día</div>
+        <div style={{ marginTop: 6, fontSize: 12, color: 'var(--t2)', lineHeight: 1.45 }}>
           {pico && <>Pico en {mesCorto(pico.mes)}: {Math.round(pico.horas)} h de {Math.round(pico.capacidad)}{idxPico >= 0 && frases[idxPico] ? '' : ''}. </>}
           {rojos.length
             ? <strong style={{ color: 'var(--error-tx)' }}>Se pasa en {rojos.map(m => mesCorto(m.mes)).join(', ')}.</strong>
@@ -200,11 +200,11 @@ function FilaPersona({ c, frases, violaciones }: {
                 <div style={{ position: 'absolute', left: '22%', right: '22%', bottom: 20, height: hBar, background: COLOR_ESTADO[m.estado], borderRadius: '3px 3px 0 0', opacity: m.horas ? 1 : 0 }} />
                 <div style={{ position: 'absolute', left: '8%', right: '8%', bottom: 20 + hCap, borderTop: '2px solid var(--ink)', opacity: m.capacidad ? 0.85 : 0 }} />
                 {m.horas > 0 && (
-                  <span className="num" style={{ position: 'absolute', left: 0, right: 0, bottom: 20 + Math.max(hBar, hCap) + 4, fontSize: 11, fontWeight: 800, color: TX_ESTADO[m.estado], textAlign: 'center', whiteSpace: 'nowrap' }}>
+                  <span className="num" style={{ position: 'absolute', left: 0, right: 0, bottom: 20 + Math.max(hBar, hCap) + 4, fontSize: 12, fontWeight: 800, color: TX_ESTADO[m.estado], textAlign: 'center', whiteSpace: 'nowrap' }}>
                     {Math.round(m.horas)} h · {Math.round(m.uso * 100)} %
                   </span>
                 )}
-                <span className="num" style={{ position: 'absolute', left: 0, right: 0, bottom: 3, fontSize: 10.5, color: 'var(--t3)', textAlign: 'center', whiteSpace: 'nowrap', overflow: 'hidden' }}>
+                <span className="num" style={{ position: 'absolute', left: 0, right: 0, bottom: 3, fontSize: 12, color: 'var(--t3)', textAlign: 'center', whiteSpace: 'nowrap', overflow: 'hidden' }}>
                   {mesCorto(m.mes)}
                 </span>
               </button>
@@ -217,10 +217,10 @@ function FilaPersona({ c, frases, violaciones }: {
           if (m.mes !== abierto || !frases[i]) return null
           const v = violaciones[i]
           return (
-            <div key={m.mes} style={{ marginTop: 8, fontSize: 11.5, lineHeight: 1.45, color: 'var(--t1)', paddingLeft: 8, borderLeft: `3px solid ${COLOR_ESTADO[m.estado]}` }}>
+            <div key={m.mes} style={{ marginTop: 8, fontSize: 12, lineHeight: 1.45, color: 'var(--t1)', paddingLeft: 8, borderLeft: `3px solid ${COLOR_ESTADO[m.estado]}` }}>
               <strong style={{ color: 'var(--ink)' }}>{nombreMes(m.mes)}:</strong> {frases[i].replace(`${c.alias} `, '')}
               {v.length > 0 && (
-                <div style={{ marginTop: 2, color: v.some(x => x.severidad === 'rojo') ? 'var(--error-tx)' : 'var(--warn-tx)', fontSize: 11 }}>
+                <div style={{ marginTop: 2, color: v.some(x => x.severidad === 'rojo') ? 'var(--error-tx)' : 'var(--warn-tx)', fontSize: 12 }}>
                   {v.map((x, k) => <div key={k}>↳ {x.mensaje}</div>)}
                 </div>
               )}
@@ -242,7 +242,7 @@ function TicketsCard({ filas }: { filas: Array<{ cliente: string; tickets: numbe
   return (
     <div>
       <div style={{ fontSize: 12.5, color: 'var(--ink)', fontWeight: 600, marginBottom: 10 }}>{lecturaTickets(filas)}</div>
-      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 8, fontSize: 10.5, color: 'var(--t2)' }}>
+      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 8, fontSize: 12, color: 'var(--t2)' }}>
         <span><span style={{ display: 'inline-block', width: 9, height: 9, borderRadius: 2, background: 'var(--viz-config)', marginRight: 4 }} />&lt; 40 % críticas</span>
         <span><span style={{ display: 'inline-block', width: 9, height: 9, borderRadius: 2, background: 'var(--warn)', marginRight: 4 }} />40 a 60 %</span>
         <span><span style={{ display: 'inline-block', width: 9, height: 9, borderRadius: 2, background: 'var(--error)', marginRight: 4 }} />≥ 60 %</span>
@@ -250,7 +250,7 @@ function TicketsCard({ filas }: { filas: Array<{ cliente: string; tickets: numbe
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', columnGap: 28, rowGap: 5 }}>
         {orden.map(f => (
-          <div key={f.cliente} style={{ display: 'grid', gridTemplateColumns: '72px 1fr 118px', gap: 8, alignItems: 'center', fontSize: 11 }}>
+          <div key={f.cliente} style={{ display: 'grid', gridTemplateColumns: '72px 1fr 118px', gap: 8, alignItems: 'center', fontSize: 12 }}>
             <span style={{ fontWeight: 700, color: 'var(--ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{f.cliente}</span>
             <div style={{ position: 'relative', height: 14 }} title={`${f.cliente}: ${f.tickets} tickets · ${f.pct_criticas} % críticas · peso ${f.peso} · ${f.escalados} escalados`}>
               <div style={{ width: `${(f.tickets / max) * 100}%`, height: '100%', background: colorCriticas(f.pct_criticas), borderRadius: 3, opacity: 0.9 }} />

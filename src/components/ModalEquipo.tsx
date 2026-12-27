@@ -1,4 +1,5 @@
 import { useMemo, useState, type CSSProperties } from 'react'
+import { Ic } from './Icono'
 import { useSimuladorStore } from '../store'
 import { useUIStore } from '../uiStore'
 import type { RolPersona, TipoFase } from '../types'
@@ -103,7 +104,7 @@ export function ModalEquipo() {
           ))}
         </div>
         <button onClick={handleAdd} disabled={!alias.trim()} style={{ ...addBtn, opacity: alias.trim() ? 1 : 0.5 }}>+ Agregar al equipo</button>
-        <span style={{ fontSize: 10.5, color: 'var(--t3)' }}>Solo alias y rol. Nunca nombres reales, CUIT/CUIL, sueldos ni legajos.</span>
+        <span style={{ fontSize: 12, color: 'var(--t3)' }}>Solo alias y rol. Nunca nombres reales, CUIT/CUIL, sueldos ni legajos.</span>
       </div>
 
       {/* Traspaso en bloque: "tengo que pasarle tareas a otra persona para poder cumplir". Solo cambia quién; fechas y horas quedan igual. */}
@@ -125,19 +126,19 @@ export function ModalEquipo() {
           <input type="month" value={tr.desdeMes} onChange={e => { setTr({ ...tr, desdeMes: e.target.value }); setUltimoTraspaso(null) }} style={inp} title="Desde qué mes (por inicio de la fase). Vacío = todas." />
         </div>
         {previewTraspaso && !ultimoTraspaso && (
-          <div className="num" style={{ fontSize: 11.5, color: 'var(--t2)', lineHeight: 1.5 }}>
+          <div className="num" style={{ fontSize: 12, color: 'var(--t2)', lineHeight: 1.5 }}>
             Mueve <b style={{ color: 'var(--ink)' }}>{previewTraspaso.fases} fase{previewTraspaso.fases !== 1 ? 's' : ''}</b> de {aliasDe(tr.origen)} a {aliasDe(tr.destino)}.
             {previewTraspaso.fases > 0 && (
               <> Conflictos {previewTraspaso.rojosAntes} → <b style={{ color: previewTraspaso.rojosDespues > previewTraspaso.rojosAntes ? 'var(--error-tx)' : 'var(--ink)' }}>{previewTraspaso.rojosDespues}</b> · Avisos {previewTraspaso.ambaresAntes} → {previewTraspaso.ambaresDespues}.</>
             )}
             {previewTraspaso.nuevas.slice(0, 3).map((m, i) => (
-              <div key={i} style={{ marginTop: 4, padding: '4px 8px', background: 'var(--error-bg)', borderRadius: 6, color: 'var(--error-tx)', fontSize: 11 }}>{m}</div>
+              <div key={i} style={{ marginTop: 4, padding: '4px 8px', background: 'var(--error-bg)', borderRadius: 6, color: 'var(--error-tx)', fontSize: 12 }}>{m}</div>
             ))}
-            {previewTraspaso.nuevas.length > 3 && <div style={{ fontSize: 10.5, color: 'var(--t3)' }}>… y {previewTraspaso.nuevas.length - 3} más</div>}
+            {previewTraspaso.nuevas.length > 3 && <div style={{ fontSize: 12, color: 'var(--t3)' }}>… y {previewTraspaso.nuevas.length - 3} más</div>}
           </div>
         )}
         {ultimoTraspaso && (
-          <div className="num" style={{ fontSize: 11.5, padding: '6px 9px', background: 'var(--ok-bg)', border: '1px solid var(--ok-bd)', borderRadius: 8, color: 'var(--ok-tx)' }}>
+          <div className="num" style={{ fontSize: 12, padding: '6px 9px', background: 'var(--ok-bg)', border: '1px solid var(--ok-bd)', borderRadius: 8, color: 'var(--ok-tx)' }}>
             Listo: {ultimoTraspaso.fases} fase{ultimoTraspaso.fases !== 1 ? 's' : ''} pasaron a {aliasDe(tr.destino)}. Conflictos {ultimoTraspaso.rojosAntes} → {ultimoTraspaso.rojosDespues}. Ctrl+Z lo deshace entero.
           </div>
         )}
@@ -171,10 +172,10 @@ export function ModalEquipo() {
               ) : (
                 <span style={{ fontWeight: 600, fontSize: 13.5, color: 'var(--ink)', flex: 1 }}>{p.alias}</span>
               )}
-              <span style={{ fontSize: 10.5, color: p.rol ? 'var(--celeste-dark)' : 'var(--t3)', fontWeight: 600 }}>{p.rol ? ROL_LABEL[p.rol] : 'sin clasificar'}</span>
-              <span style={{ fontSize: 10.5, color: 'var(--t3)' }}>{uso} fase{uso !== 1 ? 's' : ''}</span>
+              <span style={{ fontSize: 12, color: p.rol ? 'var(--celeste-dark)' : 'var(--t3)', fontWeight: 600 }}>{p.rol ? ROL_LABEL[p.rol] : 'sin clasificar'}</span>
+              <span style={{ fontSize: 12, color: 'var(--t3)' }}>{uso} fase{uso !== 1 ? 's' : ''}</span>
               <button onClick={() => empezarRename(p.id, p.alias)} title="Renombrar"
-                style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'var(--t2)', fontSize: 13 }}>✏️</button>
+                style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'var(--t2)', fontSize: 13 }}><Ic n="lapiz" /></button>
               <button onClick={() => handleRemove(p.id, p.alias)} title={uso ? 'Eliminar persona y sus fases' : 'Quitar'}
                 style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'var(--error)', fontSize: 16 }}>×</button>
             </div>
@@ -184,18 +185,18 @@ export function ModalEquipo() {
                 <div key={v.id} style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                   <span style={{ width: 8, height: 8, borderRadius: 2, background: 'var(--vacaciones)', flexShrink: 0 }} />
                   <input type="date" aria-label="Vacaciones desde" value={vacEdit.desde} onChange={e => setVacEdit({ ...vacEdit, desde: e.target.value })} style={{ ...inp, padding: '4px 7px', fontSize: 12 }} />
-                  <span style={{ fontSize: 11, color: 'var(--t3)' }}>→</span>
+                  <span style={{ fontSize: 12, color: 'var(--t3)' }}>→</span>
                   <input type="date" aria-label="Vacaciones hasta" value={vacEdit.hasta} min={vacEdit.desde || undefined} onChange={e => setVacEdit({ ...vacEdit, hasta: e.target.value })} style={{ ...inp, padding: '4px 7px', fontSize: 12 }} />
                   <button onClick={guardarVacaciones} disabled={!vacEdit.desde || !vacEdit.hasta}
-                    style={{ ...addBtn, padding: '5px 12px', fontSize: 11.5, opacity: vacEdit.desde && vacEdit.hasta ? 1 : 0.5 }}>Guardar</button>
-                  <button onClick={() => setVacEdit(null)} style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'var(--t3)', fontSize: 11.5 }}>Cancelar</button>
+                    style={{ ...addBtn, padding: '5px 12px', fontSize: 12, opacity: vacEdit.desde && vacEdit.hasta ? 1 : 0.5 }}>Guardar</button>
+                  <button onClick={() => setVacEdit(null)} style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'var(--t3)', fontSize: 12 }}>Cancelar</button>
                 </div>
               ) : (
-                <div key={v.id} className="num" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 11.5, color: 'var(--t2)' }}>
+                <div key={v.id} className="num" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--t2)' }}>
                   <span style={{ width: 8, height: 8, borderRadius: 2, background: 'var(--vacaciones)', flexShrink: 0 }} />
                   <span>Vacaciones {formatFechaCorta(v.inicio)} → {formatFechaCorta(v.fin)} · {v.duracion_dias} hábil{v.duracion_dias !== 1 ? 'es' : ''}</span>
                   <button onClick={() => setVacEdit({ id: v.id, desde: v.inicio, hasta: v.fin })} title="Cambiar las fechas"
-                    style={{ marginLeft: 'auto', border: 'none', background: 'none', cursor: 'pointer', color: 'var(--t2)', fontSize: 12 }}>✏️</button>
+                    style={{ marginLeft: 'auto', border: 'none', background: 'none', cursor: 'pointer', color: 'var(--t2)', fontSize: 12 }}><Ic n="lapiz" /></button>
                   <button onClick={() => removeAsignacion(v.id)} title="Quitar estas vacaciones"
                     style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'var(--t3)', fontSize: 14 }}>×</button>
                 </div>
@@ -203,15 +204,15 @@ export function ModalEquipo() {
               {abriendo && vacForm ? (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                   <input type="date" value={vacForm.desde} onChange={e => setVacForm({ ...vacForm, desde: e.target.value })} style={{ ...inp, padding: '4px 7px', fontSize: 12 }} />
-                  <span style={{ fontSize: 11, color: 'var(--t3)' }}>→</span>
+                  <span style={{ fontSize: 12, color: 'var(--t3)' }}>→</span>
                   <input type="date" value={vacForm.hasta} min={vacForm.desde || undefined} onChange={e => setVacForm({ ...vacForm, hasta: e.target.value })} style={{ ...inp, padding: '4px 7px', fontSize: 12 }} />
                   <button onClick={confirmarVacaciones} disabled={!vacForm.desde || !vacForm.hasta}
-                    style={{ ...addBtn, padding: '5px 12px', fontSize: 11.5, opacity: vacForm.desde && vacForm.hasta ? 1 : 0.5 }}>Cargar</button>
-                  <button onClick={() => setVacForm(null)} style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'var(--t3)', fontSize: 11.5 }}>Cancelar</button>
+                    style={{ ...addBtn, padding: '5px 12px', fontSize: 12, opacity: vacForm.desde && vacForm.hasta ? 1 : 0.5 }}>Cargar</button>
+                  <button onClick={() => setVacForm(null)} style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'var(--t3)', fontSize: 12 }}>Cancelar</button>
                 </div>
               ) : (
                 <button onClick={() => setVacForm({ personaId: p.id, desde: '', hasta: '' })}
-                  style={{ alignSelf: 'flex-start', border: '1px dashed var(--line)', background: 'none', cursor: 'pointer', color: 'var(--t2)', fontSize: 11, fontWeight: 600, borderRadius: 9999, padding: '3px 10px' }}>+ Vacaciones</button>
+                  style={{ alignSelf: 'flex-start', border: '1px dashed var(--line)', background: 'none', cursor: 'pointer', color: 'var(--t2)', fontSize: 12, fontWeight: 600, borderRadius: 9999, padding: '3px 10px' }}>+ Vacaciones</button>
               )}
             </div>
             </div>
@@ -238,6 +239,6 @@ export function Overlay({ titulo, onClose, children }: { titulo: string; onClose
 }
 
 const inp: CSSProperties = { padding: '8px 11px', border: '1.5px solid var(--line)', borderRadius: 8, fontSize: 14, background: 'var(--white)', color: 'var(--ink)' }
-const seg: CSSProperties = { flex: 1, padding: '6px 4px', border: '1.5px solid var(--line)', borderRadius: 8, background: 'var(--white)', cursor: 'pointer', fontSize: 11.5, fontWeight: 600, color: 'var(--t2)' }
-const segActive: CSSProperties = { background: 'var(--celeste)', color: '#fff', borderColor: 'var(--celeste)' }
-const addBtn: CSSProperties = { padding: '8px', border: 'none', borderRadius: 9999, background: 'var(--celeste)', color: '#fff', cursor: 'pointer', fontSize: 13, fontWeight: 700 }
+const seg: CSSProperties = { flex: 1, padding: '6px 4px', border: '1.5px solid var(--line)', borderRadius: 8, background: 'var(--white)', cursor: 'pointer', fontSize: 12, fontWeight: 600, color: 'var(--t2)' }
+const segActive: CSSProperties = { background: 'var(--accion)', color: 'var(--accion-tx)', borderColor: 'var(--celeste)' }
+const addBtn: CSSProperties = { padding: '8px', border: 'none', borderRadius: 9999, background: 'var(--accion)', color: 'var(--accion-tx)', cursor: 'pointer', fontSize: 13, fontWeight: 700 }

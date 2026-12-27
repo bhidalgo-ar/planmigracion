@@ -12,8 +12,11 @@ html, body, #root {
 :root {
   /* Marca */
   --celeste:        #00ACD4;
-  --celeste-dark:   #0090B4;
+  --celeste-dark:   #007896;   /* texto y marcas: el #0090B4 no llega a 4,5:1 sobre blanco */
   --celeste-deeper: #007896;
+  --accion:         #007896;   /* botones y marcas rellenas, con --accion-tx encima */
+  --accion-tx:      #FFFFFF;
+  --celeste-sobre-ink: #00ACD4;   /* texto celeste sobre un fondo --ink */
   --celeste-dim:    rgba(0, 172, 212, 0.10);
   --celeste-border: rgba(0, 172, 212, 0.30);
   --gris:           #8C837B;
@@ -22,7 +25,8 @@ html, body, #root {
   --ink:   #15263D;
   --t1:    #1E3A5F;
   --t2:    #4A6080;
-  --t3:    #8FA3BA;
+  --t3:    #5B6E86;   /* texto secundario: 4,5:1 o más sobre todas las superficies */
+  --neutro: #8FA3BA;  /* rellenos neutros; no usar para texto */
 
   /* Superficies */
   --lienzo:    #EEF2F7;  /* fondo de página (lienzo); los paneles van sobre --white */
@@ -91,7 +95,7 @@ html, body, #root {
   /* Fuentes */
   --font:   'Plus Jakarta Sans', 'Source Sans Pro', system-ui, Arial, sans-serif;
   --serif:  'DM Serif Display', Georgia, serif;
-  --font-report: 'Source Sans Pro', Arial, sans-serif;   /* materiales formales: Resumen ejecutivo */
+  --font-report: 'Plus Jakarta Sans', 'Source Sans Pro', Arial, sans-serif;   /* materiales formales: Resumen ejecutivo */
 
   /* Layout */
   --hdr-h: 56px;
@@ -100,8 +104,11 @@ html, body, #root {
 [data-theme="dark"] {
   color-scheme: dark;
   --celeste:        #27C3E6;   /* celeste oscuro del H&A DS (antes #1FBEE0) */
-  --celeste-dark:   #16A6C6;
+  --celeste-dark:   #5AD2EE;
   --celeste-deeper: #5AD2EE;
+  --accion:         #1FBEE0;
+  --accion-tx:      #06212B;
+  --celeste-sobre-ink: #007896;
   --celeste-dim:    rgba(39, 195, 230, 0.14);
   --celeste-border: rgba(39, 195, 230, 0.34);
   --gris:           #9FB1C2;
@@ -109,7 +116,8 @@ html, body, #root {
   --ink:   #EAF1F8;
   --t1:    #DCE6F0;
   --t2:    #92A6BC;
-  --t3:    #5F758D;
+  --t3:    #8399B0;
+  --neutro: #5F758D;
 
   --lienzo:    #0A131E;
   --paper:     #0B1521;
@@ -165,12 +173,12 @@ button, input, select {
 /* ── Barras de desplazamiento ──────────────────────────────────────────────
    Grandes y con contraste: la horizontal del timeline es un control de
    navegación real, no un adorno. */
-* { scrollbar-width: auto; scrollbar-color: var(--t3) var(--paper); }
+* { scrollbar-width: auto; scrollbar-color: var(--neutro) var(--paper); }
 
 ::-webkit-scrollbar { width: 14px; height: 16px; }
 ::-webkit-scrollbar-track { background: var(--paper); }
 ::-webkit-scrollbar-thumb {
-  background: var(--t3);
+  background: var(--neutro);
   border-radius: 9999px;
   border: 3px solid var(--paper);   /* aire alrededor del pulgar */
   min-height: 44px;
